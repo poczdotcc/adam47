@@ -1,0 +1,708 @@
+<!-- =================================================================
+     OLIVER MOORE — SINGLE-SHEET PRINTABLE RESUME (SQUARESPACE BLOCK)
+     Layout: pocz.cc/tct monochrome broadsheet (8.5" x 11" US Letter)
+     Print Engine: Synchronous native window.print() + top-level mount
+     ================================================================= -->
+
+<style id="om-broadsheet-styles">
+  .om-wrap,
+  .om-sheet {
+    --om-paper: #ffffff;
+    --om-desk: #ecebe6;
+    --om-ink: #111111;
+    --om-muted: #444444;
+    --om-rule: #111111;
+    --om-hairline: #bdbdb7;
+    --om-tint: #f5f5f2;
+    --om-serif: "Georgia", "Times New Roman", Times, serif;
+    --om-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --om-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .om-wrap {
+    background: var(--om-desk);
+    padding: 1.25rem 0.75rem 2rem;
+    font-family: var(--om-serif);
+    color: var(--om-ink);
+    box-sizing: border-box;
+  }
+
+  .om-wrap *,
+  .om-wrap *::before,
+  .om-wrap *::after,
+  .om-sheet *,
+  .om-sheet *::before,
+  .om-sheet *::after {
+    box-sizing: border-box;
+  }
+
+  /* Non-printing Workbench Toolbar */
+  .om-toolbar {
+    max-width: 8.5in;
+    margin: 0 auto 0.85rem;
+    padding: 0.55rem 0.85rem;
+    background: #111111;
+    color: #ffffff;
+    border: 2px solid #111111;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--om-mono);
+    font-size: 12px;
+  }
+
+  .om-toolbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .om-toolbar-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #f4c430;
+    border-radius: 50%;
+  }
+
+  .om-tool-btn {
+    appearance: none;
+    border: 1.5px solid #ffffff;
+    background: #ffffff;
+    color: #111111;
+    font-family: var(--om-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+
+  .om-tool-btn:hover {
+    background: #f4c430;
+    border-color: #f4c430;
+    color: #111111;
+  }
+
+  /* Physical 8.5" x 11" Paper Sheet */
+  .om-sheet {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto;
+    padding: 0.4in 0.44in 0.36in;
+    background: var(--om-paper);
+    color: var(--om-ink);
+    border: 1px solid #cfcfc9;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--om-serif);
+    font-size: 9.4pt;
+    line-height: 1.35;
+  }
+
+  /* Broadsheet Masthead */
+  .om-masthead {
+    text-align: center;
+    border-top: 3px solid var(--om-rule);
+    border-bottom: 1px solid var(--om-rule);
+    padding: 0.09in 0 0.08in;
+    margin-bottom: 0.09in;
+  }
+
+  .om-kicker {
+    font-family: var(--om-sans);
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 0.04in;
+  }
+
+  .om-name {
+    font-family: var(--om-serif);
+    font-size: 26.5pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.02;
+    margin: 0 0 0.04in;
+    color: var(--om-ink);
+  }
+
+  .om-subdeck {
+    font-family: var(--om-serif);
+    font-style: italic;
+    font-size: 9.4pt;
+    color: var(--om-muted);
+    margin: 0;
+  }
+
+  /* Dateline / Folio Bar */
+  .om-dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    border-top: 1px solid var(--om-rule);
+    border-bottom: 2.5px solid var(--om-rule);
+    padding: 0.05in 0;
+    margin-bottom: 0.12in;
+    font-family: var(--om-sans);
+    font-size: 7.3pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .om-dateline a {
+    color: var(--om-ink);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--om-muted);
+  }
+
+  /* Lead Statement Box */
+  .om-lead {
+    background: var(--om-tint);
+    border-top: 1px solid var(--om-rule);
+    border-bottom: 1px solid var(--om-rule);
+    border-left: 3.5px solid var(--om-rule);
+    padding: 0.085in 0.12in;
+    margin-bottom: 0.13in;
+  }
+
+  .om-lead-label {
+    font-family: var(--om-sans);
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 0.03in;
+  }
+
+  .om-lead p {
+    margin: 0;
+    text-align: justify;
+    font-size: 9pt;
+    line-height: 1.37;
+  }
+
+  /* Broadsheet Two-Column Body */
+  .om-columns {
+    display: grid;
+    grid-template-columns: 1.95fr 1fr;
+    gap: 0;
+    flex: 1 1 auto;
+  }
+
+  .om-col-main {
+    padding-right: 0.17in;
+    border-right: 1px solid var(--om-rule);
+  }
+
+  .om-col-rail {
+    padding-left: 0.17in;
+  }
+
+  /* Section Headers */
+  .om-sec-head {
+    font-family: var(--om-sans);
+    font-size: 8.3pt;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-top: 2px solid var(--om-rule);
+    border-bottom: 1px solid var(--om-rule);
+    padding: 0.03in 0;
+    margin: 0 0 0.085in;
+    color: var(--om-ink);
+  }
+
+  .om-sec-block {
+    margin-bottom: 0.13in;
+  }
+
+  .om-sec-block:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Experience & Education Entries */
+  .om-entry {
+    padding-bottom: 0.085in;
+    margin-bottom: 0.085in;
+    border-bottom: 1px dotted var(--om-hairline);
+  }
+
+  .om-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .om-entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.1in;
+  }
+
+  .om-org {
+    font-family: var(--om-serif);
+    font-size: 10pt;
+    font-weight: 700;
+    margin: 0;
+    color: var(--om-ink);
+  }
+
+  .om-org a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--om-hairline);
+  }
+
+  .om-dates {
+    font-family: var(--om-sans);
+    font-size: 7.3pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--om-muted);
+    white-space: nowrap;
+  }
+
+  .om-role {
+    font-family: var(--om-sans);
+    font-size: 7.9pt;
+    font-weight: 700;
+    color: var(--om-muted);
+    margin: 0.015in 0 0.04in;
+  }
+
+  .om-bullets {
+    margin: 0;
+    padding-left: 0.15in;
+  }
+
+  .om-bullets li {
+    margin-bottom: 0.03in;
+    text-align: left;
+  }
+
+  .om-bullets li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Right Rail Components */
+  .om-rail-card {
+    border: 1px solid var(--om-rule);
+    padding: 0.065in 0.085in;
+    margin-bottom: 0.075in;
+    background: var(--om-tint);
+  }
+
+  .om-rail-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .om-rail-card-title {
+    font-family: var(--om-sans);
+    font-size: 7.3pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 0.02in;
+  }
+
+  .om-rail-card p {
+    margin: 0;
+    font-size: 8.4pt;
+    line-height: 1.32;
+  }
+
+  .om-rail-list {
+    margin: 0;
+    padding-left: 0.14in;
+    font-size: 8.5pt;
+    line-height: 1.33;
+  }
+
+  .om-rail-list li {
+    margin-bottom: 0.038in;
+  }
+
+  .om-rail-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .om-rail-note {
+    font-size: 8.4pt;
+    line-height: 1.34;
+    margin: 0;
+    color: var(--om-muted);
+  }
+
+  /* Bottom Folio / Colophon */
+  .om-folio {
+    margin-top: auto;
+    padding-top: 0.07in;
+    border-top: 2px solid var(--om-rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--om-sans);
+    font-size: 6.9pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--om-muted);
+  }
+
+  /* Temporary Top-Level Print Mount (invisible on screen, sole element on paper) */
+  #om-print-mount {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8.5in;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: -9999;
+  }
+
+  /* Responsive Screen View */
+  @media screen and (max-width: 860px) {
+    .om-sheet {
+      width: 100%;
+      min-height: auto;
+      padding: 1.1rem;
+    }
+    .om-columns {
+      grid-template-columns: 1fr;
+    }
+    .om-col-main {
+      padding-right: 0;
+      border-right: none;
+      margin-bottom: 1rem;
+    }
+    .om-col-rail {
+      padding-left: 0;
+    }
+  }
+
+  /* Bulletproof 1-Page US Letter Print Isolation */
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+
+  @media print {
+    html,
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 8.5in !important;
+      height: 11in !important;
+      overflow: hidden !important;
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body.om-has-print-mount > *:not(#om-print-mount) {
+      display: none !important;
+    }
+
+    #om-print-mount {
+      display: block !important;
+      position: static !important;
+      visibility: visible !important;
+      width: 8.5in !important;
+      height: 11in !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+    }
+
+    #om-print-mount .om-sheet {
+      width: 8.5in !important;
+      min-height: 11in !important;
+      margin: 0 !important;
+      padding: 0.36in 0.42in 0.32in !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #ffffff !important;
+    }
+
+    /* Fallback if printed without JS mount */
+    .om-toolbar {
+      display: none !important;
+    }
+  }
+</style>
+
+<div class="om-wrap">
+
+  <!-- WORKBENCH TOOLBAR (HIDDEN ON PRINT) -->
+  <div class="om-toolbar" role="region" aria-label="Resume print controls">
+    <div class="om-toolbar-meta">
+      <span class="om-toolbar-dot" aria-hidden="true"></span>
+      <span>OLIVER MOORE // 1-PAGE US LETTER EDITION (8.5&quot; &times; 11&quot;)</span>
+    </div>
+    <button
+      type="button"
+      id="om-print-btn"
+      class="om-tool-btn"
+      onclick="if(window.omPrintSheet){window.omPrintSheet();}else{window.print();}"
+    >Print / Save 1-Page PDF</button>
+  </div>
+
+  <!-- PRINTABLE BROADSHEET RESUME -->
+  <article id="om-printable-sheet" class="om-sheet">
+
+    <!-- MASTHEAD -->
+    <header class="om-masthead">
+      <p class="om-kicker">Candidate Dossier &bull; Winnebago County Board of Health</p>
+      <h1 class="om-name">Oliver Moore</h1>
+      <p class="om-subdeck">Behavioral Health Operations &middot; Full-Stack Civic Web Development &middot; Grassroots Public Outreach</p>
+    </header>
+
+    <!-- DATELINE BAR -->
+    <div class="om-dateline">
+      <span>Rockford, Winnebago County, IL</span>
+      <span><a href="mailto:oliver.moore@example.com">oliver.moore@example.com</a></span>
+      <span>(815) 555-0199</span>
+      <span>Edition: December 2026</span>
+    </div>
+
+    <!-- STATEMENT OF QUALIFICATIONS -->
+    <section class="om-lead">
+      <p class="om-lead-label">Statement of Intent &amp; Public Health Governance Profile</p>
+      <p>
+        Raised in small-town Northern Illinois and now working in Rockford, I am a 21-year-old resident who chose applied full-stack software training, behavioral health operations, and grassroots civic organizing over the traditional college track. Through frontline operational exposure at Rosecrance, software delivery at Cornelius Codes LLC, and digital outreach for Chicago&rsquo;s 47th Ward aldermanic campaign, I bring a grounded, working-age young adult perspective to the <strong>Winnebago County Board of Health</strong>—focused on strengthening mental health and substance use prevention, removing digital friction from county health resources, and representing both urban and small-town residents with plain-English accountability.
+      </p>
+    </section>
+
+    <!-- TWO-COLUMN BROADSHEET BODY -->
+    <div class="om-columns">
+
+      <!-- LEFT COLUMN: EXPERIENCE & TECHNICAL TRAINING -->
+      <div class="om-col-main">
+
+        <section class="om-sec-block">
+          <h2 class="om-sec-head">Professional &amp; Civic Experience</h2>
+
+          <!-- ROLE 1: ROSECRANCE -->
+          <div class="om-entry">
+            <div class="om-entry-top">
+              <h3 class="om-org">Rosecrance Behavioral Health (Corporate)</h3>
+              <span class="om-dates">June 2026 &ndash; Present</span>
+            </div>
+            <p class="om-role">Mental Health Intern &bull; Rockford, IL</p>
+            <ul class="om-bullets">
+              <li>Support corporate behavioral health operations, internal program documentation, and cross-department coordination across mental health and substance use service lines.</li>
+              <li>Assist leadership with Winnebago County community outreach, youth prevention initiatives, and local resource mapping for families, schools, and partner nonprofits.</li>
+              <li>Review operational intake workflows and client-access data to identify referral bottlenecks and strengthen continuity of care under strict HIPAA privacy standards.</li>
+            </ul>
+          </div>
+
+          <!-- ROLE 2: ADAM CORNELIUS CAMPAIGN -->
+          <div class="om-entry">
+            <div class="om-entry-top">
+              <h3 class="om-org"><a href="https://adam47.com" target="_blank" rel="noopener">Adam Cornelius for 47th Ward Aldermanic Campaign</a></h3>
+              <span class="om-dates">March 2026 &ndash; Present</span>
+            </div>
+            <p class="om-role">Digital Fellow &bull; Chicago, IL (Remote)</p>
+            <ul class="om-bullets">
+              <li>Manage grassroots digital communications, web publishing, and plain-language policy explainers translating municipal budgets and local ordinances for everyday residents.</li>
+              <li>Coordinate digital-to-doorstep constituent outreach, tracking resident questions and feedback to keep campaign priorities anchored in neighborhood needs.</li>
+              <li>Support public-record transparency initiatives, community listening sessions, and rapid-response publishing across web and local channels.</li>
+            </ul>
+          </div>
+
+          <!-- ROLE 3: CORNELIUS CODES LLC -->
+          <div class="om-entry">
+            <div class="om-entry-top">
+              <h3 class="om-org"><a href="https://pocz.cc" target="_blank" rel="noopener">Cornelius Codes LLC</a></h3>
+              <span class="om-dates">June 2024 &ndash; Present</span>
+            </div>
+            <p class="om-role">Software &amp; Web Development Intern &bull; Chicago, IL (Remote)</p>
+            <ul class="om-bullets">
+              <li>Retained following full-stack bootcamp completion to build self-contained HTML, CSS, JavaScript, and lightweight backend tools focused on speed and reliability.</li>
+              <li>Audit bloated web portals and simplify them into clear, mobile-first, print-ready interfaces so everyday users can find public information without technical friction.</li>
+              <li>Develop spreadsheet automations, API data pulls, and plain-text documentation to streamline operational tracking and static site publishing.</li>
+            </ul>
+          </div>
+
+          <!-- ROLE 4: LOCAL GROUNDED WORK -->
+          <div class="om-entry">
+            <div class="om-entry-top">
+              <h3 class="om-org">Rockford Park District</h3>
+              <span class="om-dates">May 2024 &ndash; May 2026</span>
+            </div>
+            <p class="om-role">Youth Program &amp; Facility Leader &bull; Rockford, IL</p>
+            <ul class="om-bullets">
+              <li>Supervised year-round and summer youth recreation programs across Winnebago County facilities while enforcing safety protocols and emergency procedures.</li>
+              <li>Served as frontline point of contact for parents and neighborhood residents, handling scheduling, opening/closing checklists, and calm conflict de-escalation.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- EDUCATION & TECHNICAL TRAINING -->
+        <section class="om-sec-block">
+          <h2 class="om-sec-head">Education &amp; Technical Training</h2>
+
+          <div class="om-entry">
+            <div class="om-entry-top">
+              <h3 class="om-org"><a href="https://pocz.cc" target="_blank" rel="noopener">Cornelius Codes LLC &mdash; Full-Stack Coding Bootcamp</a></h3>
+              <span class="om-dates">Sept 2023 &ndash; May 2024</span>
+            </div>
+            <p class="om-role">Certificate in Full-Stack Web Development &bull; Intensive Project-Based Cohort</p>
+            <ul class="om-bullets">
+              <li>Completed 9-month applied engineering program covering semantic HTML5, responsive CSS, JavaScript, Node.js, REST APIs, relational SQL databases, and Git version control.</li>
+              <li>Capstone focused on building lightweight, zero-dependency civic and public-information web applications accessible on low-bandwidth and mobile devices.</li>
+            </ul>
+          </div>
+
+          <div class="om-entry">
+            <div class="om-entry-top">
+              <h3 class="om-org">Sandwich Community High School</h3>
+              <span class="om-dates">Aug 2019 &ndash; May 2023</span>
+            </div>
+            <p class="om-role">High School Diploma &bull; Sandwich, IL (Sandwich CUSD #430)</p>
+            <ul class="om-bullets">
+              <li><strong>Activities &amp; Leadership:</strong> SHS Computer Club, Student Leadership Council (SLC), and local youth community service projects across DeKalb and Kendall counties.</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: BOARD FOCUS, CERTS, SKILLS, CIVIC, REFERENCES -->
+      <aside class="om-col-rail">
+
+        <section class="om-sec-block">
+          <h2 class="om-sec-head">Board Governance Focus</h2>
+          <div class="om-rail-card">
+            <p class="om-rail-card-title">I. Behavioral Health Access</p>
+            <p>Strengthening county-level mental health, youth prevention, and substance use referral pathways informed by daily corporate operations at Rosecrance.</p>
+          </div>
+          <div class="om-rail-card">
+            <p class="om-rail-card-title">II. Frictionless Public Portals</p>
+            <p>Applying full-stack web literacy to ensure Winnebago County residents can easily find clinics, crisis lines, and board agendas from any phone.</p>
+          </div>
+          <div class="om-rail-card">
+            <p class="om-rail-card-title">III. Urban &amp; Small-Town Voice</p>
+            <p>Bridging small-town Illinois roots with Rockford residency to represent working-age young adults and outlying county towns in public health budgeting.</p>
+          </div>
+        </section>
+
+        <section class="om-sec-block">
+          <h2 class="om-sec-head">Certifications &amp; Training</h2>
+          <ul class="om-rail-list">
+            <li><strong>HIPAA Privacy &amp; Security:</strong> Trained in protected health information standards.</li>
+            <li><strong>Mental Health First Aid (MHFA):</strong> Youth &amp; Adult Crisis Response (2025).</li>
+            <li><strong>QPR Suicide Prevention:</strong> Gatekeeper Training Certificate (2025).</li>
+            <li><strong>CPR / AED &amp; Narcan:</strong> Emergency Opioid Overdose Response.</li>
+            <li><strong>Illinois Open Meetings Act:</strong> Working familiarity with OMA &amp; FOIA rules.</li>
+          </ul>
+        </section>
+
+        <section class="om-sec-block">
+          <h2 class="om-sec-head">Full-Stack &amp; Policy Skills</h2>
+          <ul class="om-rail-list">
+            <li><strong>Frontend:</strong> HTML5, Scoped CSS, JavaScript, Responsive &amp; Print-to-PDF Design, Squarespace Code Blocks.</li>
+            <li><strong>Backend &amp; Data:</strong> Node.js, REST APIs, SQL Basics, Git/GitHub, Google Sheets / Excel Automation.</li>
+            <li><strong>Public Health &amp; Ops:</strong> Intake Workflow Review, Plain-English Policy Writing, Community Needs Surveys.</li>
+          </ul>
+        </section>
+
+        <section class="om-sec-block">
+          <h2 class="om-sec-head">Civic &amp; Community Ties</h2>
+          <ul class="om-rail-list">
+            <li><strong>Winnebago County Board of Health:</strong> Public Meeting Observer &amp; Resident (2025&ndash;Present).</li>
+            <li><strong>NAMI Northern Illinois:</strong> Community Volunteer &amp; Walk Participant (2024&ndash;Present).</li>
+            <li><strong>Rockford Area Mutual Aid / Pantry:</strong> Weekend Distribution Volunteer (2024&ndash;Present).</li>
+          </ul>
+        </section>
+
+        <section class="om-sec-block">
+          <h2 class="om-sec-head">References</h2>
+          <p class="om-rail-note">
+            Professional, clinical-operations, and civic references available upon request—including supervision from <strong>Rosecrance</strong>, <strong>Cornelius Codes LLC</strong>, and the <strong>47th Ward Aldermanic Campaign</strong>.
+          </p>
+        </section>
+
+      </aside>
+
+    </div>
+
+    <!-- BOTTOM FOLIO -->
+    <footer class="om-folio">
+      <span>Oliver Moore &bull; Winnebago County Board of Health Application</span>
+      <span>Page 1 of 1</span>
+    </footer>
+
+  </article>
+</div>
+
+<script>
+  (function () {
+    function cleanupPrintMount() {
+      var existing = document.getElementById("om-print-mount");
+      if (existing && existing.parentNode) {
+        existing.parentNode.removeChild(existing);
+      }
+      document.body.classList.remove("om-has-print-mount");
+    }
+
+    function preparePrintMount() {
+      var source = document.getElementById("om-printable-sheet");
+      if (!source) return false;
+
+      cleanupPrintMount();
+
+      var mount = document.createElement("div");
+      mount.id = "om-print-mount";
+
+      var clone = source.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.style.minHeight = "0";
+      clone.style.width = "8.5in";
+      mount.appendChild(clone);
+
+      document.body.appendChild(mount);
+      document.body.classList.add("om-has-print-mount");
+
+      // Synchronously measure rendered height at 8.5in width and scale if > 11in (1056px at 96dpi)
+      var maxPagePx = 1052;
+      var actualPx = clone.scrollHeight;
+      if (actualPx > maxPagePx) {
+        var scale = (maxPagePx / actualPx) * 0.992;
+        clone.style.transformOrigin = "top center";
+        clone.style.transform = "scale(" + scale.toFixed(4) + ")";
+      }
+
+      return true;
+    }
+
+    window.omPrintSheet = function () {
+      preparePrintMount();
+      window.print();
+    };
+
+    window.addEventListener("beforeprint", function () {
+      if (!document.getElementById("om-print-mount")) {
+        preparePrintMount();
+      }
+    });
+
+    window.addEventListener("afterprint", cleanupPrintMount);
+  })();
+</script>
