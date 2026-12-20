@@ -56,6 +56,15 @@
     text-decoration: none;
   }
 
+  .campaign-wrapper .red-ink {
+    color: #c62828 !important;
+  }
+
+  .campaign-wrapper a.red-ink:hover {
+    background-color: #c62828 !important;
+    color: #faf8f3 !important;
+  }
+
   .campaign-wrapper a:focus-visible,
   .campaign-wrapper button:focus-visible {
     outline: 2px solid #c62828;
@@ -112,7 +121,7 @@
 
   .campaign-wrapper h1 {
     font-family: "IBM Plex Mono", "Courier New", monospace !important;
-    font-size: 2.2em !important;
+    font-size: 2.25em !important;
     text-transform: uppercase;
     font-weight: 700 !important;
     letter-spacing: -0.025em;
@@ -125,14 +134,14 @@
   .campaign-wrapper .credential-line {
     display: inline-block;
     font-family: "IBM Plex Mono", monospace;
-    font-size: 0.92em;
+    font-size: 0.9em;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: #c62828;
     background-color: rgba(198, 40, 40, 0.07);
     border-left: 3.5px solid #c62828;
-    padding: 4px 12px;
+    padding: 5px 12px;
     margin: 0;
   }
 
@@ -147,29 +156,68 @@
   }
 
   .campaign-wrapper .proof-item {
-    padding: 15px 18px;
+    padding: 18px 18px;
     border-right: 1px dashed #161616;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .campaign-wrapper .proof-item:last-child {
     border-right: none;
   }
 
+  /* Highlighted CPS & DePaul Tile */
+  .campaign-wrapper .proof-item.proof-featured {
+    background-color: #ffffff;
+    box-shadow: inset 0 4px 0 #73C0E6;
+  }
+
+  .campaign-wrapper .proof-eyebrow {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555;
+    margin-bottom: 5px;
+  }
+
+  .campaign-wrapper .proof-featured .proof-eyebrow {
+    color: #161616;
+    background-color: rgba(115, 192, 230, 0.25);
+    padding: 2px 7px;
+    align-self: flex-start;
+  }
+
   .campaign-wrapper .proof-number {
     display: block;
     font-family: "IBM Plex Mono", monospace;
-    font-size: 1.35em;
+    font-size: 1.28em;
     font-weight: 700;
     color: #c62828;
-    line-height: 1.15;
-    margin-bottom: 4px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .campaign-wrapper .proof-featured .proof-number {
+    color: #161616;
   }
 
   .campaign-wrapper .proof-label {
     display: block;
     font-size: 0.84em;
     color: #222;
-    line-height: 1.35;
+    line-height: 1.4;
+  }
+
+  .campaign-wrapper .proof-resume-link {
+    display: inline-block;
+    margin-top: 9px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78em;
+    font-weight: 700;
   }
 
   /* Quick-Jump Dossier Index */
@@ -258,7 +306,7 @@
     line-height: 1.6;
   }
 
-  /* High-Contrast Dark Screening Card for Anchor Video */
+  /* High-Contrast Dark Screening Card for Cornerstone Video */
   .campaign-wrapper .video-showcase {
     background-color: #161616;
     color: #faf8f3;
@@ -310,7 +358,121 @@
     height: 100%;
   }
 
-  /* Editorial Callout Quote (Matches Campaign Brief) */
+  /* 2-Column Chicago Bio Ledger Cards (Block-by-Block + Classroom/Resume) */
+  .campaign-wrapper .bio-ledger-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin: 26px 0 26px;
+  }
+
+  .campaign-wrapper .ledger-card {
+    background-color: #ffffff;
+    border: 1.5px solid #161616;
+    box-shadow: 4px 4px 0px rgba(22, 22, 22, 0.08);
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .campaign-wrapper .ledger-card.ledger-accent {
+    border-top: 4px solid #73C0E6;
+  }
+
+  .campaign-wrapper .ledger-card-title {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.84em !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #c62828 !important;
+    border-bottom: 1.5px solid #161616;
+    padding-bottom: 10px;
+    margin: 0 0 14px 0 !important;
+  }
+
+  .campaign-wrapper .block-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .campaign-wrapper .block-list li {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 0.92em !important;
+    line-height: 1.45;
+    padding-bottom: 10px;
+    margin-bottom: 10px !important;
+    border-bottom: 1px dashed #d6d2c4;
+  }
+
+  .campaign-wrapper .block-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0 !important;
+  }
+
+  .campaign-wrapper .block-years {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.82em;
+    font-weight: 700;
+    color: #c62828;
+    text-transform: uppercase;
+  }
+
+  .campaign-wrapper .cred-list {
+    list-style: none !important;
+    margin: 0 0 16px 0 !important;
+    padding: 0 !important;
+  }
+
+  .campaign-wrapper .cred-list li {
+    font-size: 0.93em !important;
+    line-height: 1.5;
+    margin-bottom: 11px !important;
+    padding-left: 18px !important;
+    position: relative;
+  }
+
+  .campaign-wrapper .cred-list li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .campaign-wrapper .cred-list li::before {
+    content: ">";
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 700;
+    color: #c62828;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .campaign-wrapper .ledger-footer-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: #f2eee4;
+    border: 1px dashed #161616;
+    padding: 10px 14px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8em;
+  }
+
+  .campaign-wrapper .ledger-footer-label {
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #444;
+    letter-spacing: 0.04em;
+  }
+
+  /* Editorial Callout Quote */
   .campaign-wrapper .bio-callout {
     border-left: 4px solid #73C0E6;
     border-top: 1px dashed #c8c4b8;
@@ -386,7 +548,6 @@
     font-family: "IBM Plex Mono", "Courier New", monospace;
   }
 
-  /* Name Links inside Tree Nodes */
   .campaign-wrapper .tree-name-link {
     color: inherit !important;
     text-decoration: underline;
@@ -412,7 +573,7 @@
     user-select: none;
   }
 
-  /* Ponderosa Canopy (Conical Pine Crown) */
+  /* Ponderosa Canopy */
   .campaign-wrapper .pine-crown {
     position: relative;
     width: 100%;
@@ -618,7 +779,7 @@
 
   .campaign-wrapper .trunk-plaque .node-role {
     color: #c62828;
-    font-size: 0.76em;
+    font-size: 0.74em;
     display: block;
     margin-top: 4px;
     font-weight: 700;
@@ -626,7 +787,7 @@
     letter-spacing: 0.04em;
   }
 
-  /* Tactile Light Switch Button (Matches Stamp Buttons) */
+  /* Tactile Light Switch Button */
   .campaign-wrapper .light-switch-btn {
     background-color: #161616;
     color: #faf8f3;
@@ -871,7 +1032,7 @@
     .campaign-wrapper .proof-item {
       border-right: none;
       border-bottom: 1px dashed #161616;
-      padding: 12px 16px;
+      padding: 14px 16px;
     }
 
     .campaign-wrapper .proof-item:last-child {
@@ -885,6 +1046,10 @@
 
     .campaign-wrapper .video-showcase {
       padding: 24px 18px 26px;
+    }
+
+    .campaign-wrapper .bio-ledger-grid {
+      grid-template-columns: 1fr;
     }
 
     .campaign-wrapper .tree-specimen-frame {
@@ -923,45 +1088,57 @@
 
     <!-- Top Dossier Strip -->
     <div class="dossier-meta">
-      <span>FILE // 47TH WARD ARCHIVE</span>
-      <span class="meta-pill"><span class="live-dot" aria-hidden="true"></span>CHICAGO, ILLINOIS</span>
+      <span>47TH WARD // CHICAGO, ILLINOIS</span>
+      <span class="meta-pill"><span class="live-dot" aria-hidden="true"></span>MEET THE CANDIDATE</span>
     </div>
 
     <!-- Header -->
     <header>
-      <h1>MEET ADAM CORNELIUS</h1>
-      <div class="credential-line">Pre-K Teacher &bull; CPA &bull; Neighbor</div>
+      <h1>ADAM EDWARD CORNELIUS</h1>
+      <div class="credential-line">Pre-K Teacher &bull; [Retired] CPA &bull; 47th Ward Neighbor</div>
     </header>
 
     <!-- Scannable Proof Strip -->
     <div class="proof-strip">
       <div class="proof-item">
-        <span class="proof-number">SINCE 2015</span>
-        <span class="proof-label">47th Ward resident near Paulina &amp; Wilson</span>
+        <div>
+          <span class="proof-eyebrow">CHICAGO ROOTS</span>
+          <span class="proof-number">3RD-GEN POLISH</span>
+          <span class="proof-label">Raised by my Polish grandmother at 17th &amp; Wood</span>
+        </div>
       </div>
-      <div class="proof-item">
-        <span class="proof-number">CPS + DEPAUL</span>
-        <span class="proof-label">Early childhood teacher &amp; Illinois licensure candidate</span>
+
+      <div class="proof-item proof-featured">
+        <div>
+          <span class="proof-eyebrow">IN THE CLASSROOM</span>
+          <span class="proof-number">CPS &amp; DEPAUL</span>
+          <span class="proof-label">Chicago Public Schools Pre-K teacher completing Illinois educator licensure at DePaul University</span>
+        </div>
+        <a href="https://pocz.cc/resume" target="_blank" rel="noopener noreferrer" class="red-ink proof-resume-link">pocz.cc/resume</a>
       </div>
+
       <div class="proof-item">
-        <span class="proof-number">4 GENERATIONS</span>
-        <span class="proof-label">Chicago roots from 17th &amp; Wood to the 47th Ward</span>
+        <div>
+          <span class="proof-eyebrow">NORTH SIDE NEIGHBOR</span>
+          <span class="proof-number">SINCE 2015</span>
+          <span class="proof-label">Montrose &amp; Sheridan &rarr; Roscoe &amp; Ravenswood &rarr; Paulina &amp; Wilson</span>
+        </div>
       </div>
     </div>
 
     <!-- Compact Section Index -->
     <nav class="dossier-index" aria-label="Biography sections">
       <span class="index-label">INDEX:</span>
-      <a href="#anchor-point" class="index-link">01 Anchor Point</a>
-      <a href="#origin-layer" class="index-link">02 Origin Layer</a>
-      <a href="#ponderosa-lineage" class="index-link">03 Ponderosa Pine Lineage</a>
+      <a href="#the-cornerstone" class="index-link">01 The Cornerstone</a>
+      <a href="#chicago-story" class="index-link">02 17th &amp; Wood to the 47th</a>
+      <a href="#family-tree" class="index-link">03 The Family Tree</a>
     </nav>
 
     <main>
-      <!-- Section 01: Anchor Video Showcase -->
-      <section id="anchor-point" class="video-showcase">
-        <span class="section-kicker">01 // ARCHIVE</span>
-        <h2>ANCHOR POINT</h2>
+      <!-- Section 01: Cornerstone Video Showcase -->
+      <section id="the-cornerstone" class="video-showcase">
+        <span class="section-kicker">01 // WHY I RUN</span>
+        <h2>THE CORNERSTONE</h2>
 
         <div class="video-context-box">
           <p>
@@ -981,35 +1158,73 @@
       </section>
 
       <!-- Section 02: Biography -->
-      <section id="origin-layer">
-        <span class="section-kicker">02 // BIOGRAPHY</span>
-        <h2>ORIGIN LAYER</h2>
+      <section id="chicago-story">
+        <span class="section-kicker">02 // THE STORY</span>
+        <h2>FROM 17TH &amp; WOOD TO THE 47TH WARD</h2>
 
         <p class="lede-text">
-          I am a Chicagoan through and through. Raised by my Polish grandmother over at 17th and Wood before moving out to Wheaton, Illinois, I returned right back to the heart of the city to attend the DePaul University College of Commerce. I began my professional career as a CPA out on the North Shore, where I spent eight years navigating the complex structural, legal, and financial realities of closely held business owners.
+          I am a third-generation Polish Chicagoan through and through. Raised by my Polish grandmother over at 17th and Wood before moving out to Wheaton, Illinois, I returned right back to the heart of the city to attend the DePaul University College of Commerce. I began my professional career as a CPA out on the North Shore, where I spent eight years navigating the complex legal and financial realities of closely held business owners.
         </p>
 
         <p>
-          Driven by a desire for new structural challenges, I transitioned directly into the vibrant local bar and restaurant scene. This path eventually led to a pivot in Silicon Valley running an ed-tech company, followed by a significant four-year tenure in Washington. There, I represented the second largest industry group in the United States: the millions of hardworking individuals keeping our nation’s hospitality layers running.
+          Driven by a desire for new challenges, I transitioned directly into Chicago’s vibrant local bar and restaurant scene. That path eventually led to a pivot in Silicon Valley running an ed-tech company, followed by a four-year tenure in Washington, D.C. There, I represented the second-largest private-sector workforce in the United States: the millions of hardworking individuals keeping our nation’s hospitality industry running.
         </p>
 
         <p>
-          After a career pivot to serve as a stay-at-home dad, I found my place exactly where our future is built: as an early childhood teacher. I currently serve our neighborhood community directly as a substitute teacher for Chicago Public Schools while finishing up my formal Illinois licensure through an intensive program back at DePaul University.
+          After a career pivot to serve as a stay-at-home dad, I found my place right where our future is built: as an early childhood teacher. I currently serve our neighborhood schools directly as a Guest Pre-K Teacher for Chicago Public Schools while finishing up my formal Illinois educator licensure through an intensive program back at DePaul University.
         </p>
 
         <p>
-          A resident of the 47th Ward since 2015, I live right near Paulina and Wilson, down the street from my aging mother who also proudly calls this ward home. Having lived here for nearly a decade, I have experienced the immense structural and economic shifts our neighborhood has undergone firsthand.
+          I put down roots on the North Side at Montrose and Sheridan (2015–2016) before spending seven years at Roscoe and Ravenswood (2016–2023). Today, I live right near Paulina and Wilson—just down the street from my aging mother, who also proudly calls the 47th Ward home. Having lived on these blocks for over a decade, I have watched the structural and economic shifts across our neighborhood firsthand.
         </p>
+
+        <!-- 2-Column Chicago Snapshot Cards -->
+        <div class="bio-ledger-grid">
+          <div class="ledger-card">
+            <div>
+              <p class="ledger-card-title">NORTH SIDE // BLOCK BY BLOCK</p>
+              <ul class="block-list">
+                <li>
+                  <span class="block-years">2015–2016</span>
+                  <span><strong>Montrose &amp; Sheridan</strong> — First North Side home base</span>
+                </li>
+                <li>
+                  <span class="block-years">2016–2023</span>
+                  <span><strong>Roscoe &amp; Ravenswood</strong> — Seven years in the heart of the ward</span>
+                </li>
+                <li>
+                  <span class="block-years">TODAY</span>
+                  <span><strong>Paulina &amp; Wilson</strong> — Down the street from Mom in the 47th Ward</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ledger-card ledger-accent">
+            <div>
+              <p class="ledger-card-title">CLASSROOM &amp; CREDENTIALS</p>
+              <ul class="cred-list">
+                <li><strong>Chicago Public Schools:</strong> Guest Pre-K Teacher serving neighborhood classrooms.</li>
+                <li><strong>DePaul University:</strong> Completing graduate coursework for formal Illinois Early Childhood Education licensure.</li>
+                <li><strong>[Retired] CPA:</strong> DePaul Commerce alum with 15 years in auditing, accounting, and hospitality finance.</li>
+              </ul>
+            </div>
+            <div class="ledger-footer-link">
+              <span class="ledger-footer-label">Full Resume</span>
+              <a href="https://pocz.cc/resume" target="_blank" rel="noopener noreferrer" class="red-ink" style="font-weight: 700;">pocz.cc/resume</a>
+            </div>
+          </div>
+        </div>
 
         <p class="bio-callout">
-          My daily mission is mechanical and clear: making life fundamentally safer and better for people, no matter where they come from, who they love, or what resources they lack. If elected, I will make history as Chicago’s first openly bisexual alderman, bringing a vital, protective, and long-overdue perspective straight onto the floor of the City Council. As your Alderman, my only job is keeping the 47th Ward firmly rooted in what has always kept it functional—its people.
+          My daily mission is straightforward and clear: making life fundamentally safer and better for people, no matter where they come from, who they love, or what resources they lack. If elected, I will make history as Chicago’s first openly bisexual alderman, bringing a vital, protective, and long-overdue perspective straight onto the floor of the City Council. As your Alderman, my only job is keeping the 47th Ward firmly rooted in what has always made it work—its people.
         </p>
       </section>
 
       <!-- Section 03: Ponderosa Pine Family Tree -->
-      <section id="ponderosa-lineage">
-        <span class="section-kicker">03 // LINEAGE</span>
-        <h2>PONDEROSA PINE</h2>
+      <section id="family-tree">
+        <span class="section-kicker">03 // 3RD-GEN POLISH-CHICAGOAN</span>
+        <h2>THE FAMILY TREE</h2>
 
         <div class="tree-epigraph">
           <p>
@@ -1090,7 +1305,7 @@
             <div class="pine-trunk">
               <div class="trunk-plaque">
                 <span class="node-name"><a href="https://ppspl.eu/chicago" class="tree-name-link">Adam Edward Cornelius</a></span>
-                <span class="node-role">Pre-K Teacher &amp; CPA</span>
+                <span class="node-role">Pre-K Teacher &amp; [Retired] CPA</span>
               </div>
               <button
                 type="button"
