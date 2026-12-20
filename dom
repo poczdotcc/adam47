@@ -1,157 +1,565 @@
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   /* Base Wrapper & Scope Isolation */
   .campaign-wrapper {
     background-color: transparent;
-    padding: 40px 10px;
+    padding: 32px 12px;
     box-sizing: border-box;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
   }
-  
-  .campaign-wrapper *, .campaign-wrapper *:before, .campaign-wrapper *:after {
+
+  .campaign-wrapper *,
+  .campaign-wrapper *::before,
+  .campaign-wrapper *::after {
     box-sizing: inherit;
   }
 
-  /* The Paper Document - Raw Typewriter Style */
+  /* Main Dossier Sheet */
   .campaign-wrapper .typewriter-page {
-    max-width: 760px;
+    max-width: 900px;
     margin: 0 auto;
-    background-color: #f9f8f4; /* Clean, slightly aged paper */
-    padding: 60px;
-    font-family: "Courier", "Courier New", monospace;
-    color: #111; /* Sharp typewriter ink */
-    line-height: 1.6;
-    text-align: left; /* Typewriters do not justify text */
+    background-color: #faf8f3;
+    background-image: radial-gradient(rgba(22, 22, 22, 0.045) 1px, transparent 0);
+    background-size: 20px 20px;
+    border: 1.5px solid #161616;
+    border-top: 6px solid #73C0E6;
+    box-shadow: 9px 9px 0px rgba(22, 22, 22, 0.12);
+    padding: 40px 52px 48px;
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #161616;
+    line-height: 1.65;
+    text-align: left;
   }
 
-  /* Link Styling for Typewriter Feel */
-  .campaign-wrapper a:not(.type-button) {
-    color: #111;
+  .campaign-wrapper .mono {
+    font-family: "IBM Plex Mono", "Courier New", Courier, monospace;
+  }
+
+  /* Links */
+  .campaign-wrapper a:not(.type-button):not(.scroll-cue):not(.index-link):not(.back-top) {
+    color: #161616;
     text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .campaign-wrapper a:not(.type-button):not(.scroll-cue):not(.index-link):not(.back-top):hover {
+    background-color: #73C0E6;
+    color: #111 !important;
+    text-decoration: none;
+  }
+
+  .campaign-wrapper a:focus-visible {
+    outline: 2px solid #c62828;
+    outline-offset: 3px;
   }
 
   /* Red Ribbon Ink */
   .campaign-wrapper .red-ink {
-    color: #d32f2f !important;
-  }
-  
-  .campaign-wrapper a.red-ink:hover {
-    background-color: #d32f2f;
-    color: #f9f8f4 !important;
-    text-decoration: none;
+    color: #c62828 !important;
   }
 
-  /* Simple Header */
-  .campaign-wrapper header {
-    margin-bottom: 40px;
-    border-bottom: 1px dashed #111;
-    padding-bottom: 20px;
+  .campaign-wrapper a.red-ink:hover {
+    background-color: #c62828 !important;
+    color: #faf8f3 !important;
+  }
+
+  /* Top File Metadata Bar */
+  .campaign-wrapper .dossier-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.76em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4f4f4f;
+    padding-bottom: 14px;
+    margin-bottom: 30px;
+    border-bottom: 1px dashed #161616;
+  }
+
+  .campaign-wrapper .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #161616;
+    color: #faf8f3;
+    padding: 4px 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .campaign-wrapper .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #73C0E6;
+    box-shadow: 0 0 0 0 rgba(115, 192, 230, 0.7);
+    animation: dossier-pulse 2.2s infinite;
+  }
+
+  @keyframes dossier-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(115, 192, 230, 0.75); }
+    70% { box-shadow: 0 0 0 6px rgba(115, 192, 230, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(115, 192, 230, 0); }
+  }
+
+  /* Hero Split Layout */
+  .campaign-wrapper .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.85fr;
+    gap: 38px;
+    align-items: center;
+    margin-bottom: 34px;
   }
 
   .campaign-wrapper h1 {
-    font-size: 1.8em !important;
+    font-family: "IBM Plex Mono", "Courier New", monospace !important;
+    font-size: 2.2em !important;
     text-transform: uppercase;
-    font-weight: bold;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em;
+    color: #111 !important;
     margin: 0 0 10px 0 !important;
-    line-height: 1.2 !important;
+    line-height: 1.1 !important;
+  }
+
+  /* [RETIRED] CPA Directly Under Name */
+  .campaign-wrapper .credential-line {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.92em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c62828;
+    background-color: rgba(198, 40, 40, 0.07);
+    border-left: 3.5px solid #c62828;
+    padding: 4px 12px;
+    margin: 0 0 18px 0;
   }
 
   .campaign-wrapper .subtitle {
-    font-size: 1em;
-    margin: 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.04em !important;
+    font-weight: 600;
+    color: #222 !important;
+    margin: 0 0 16px 0 !important;
+    line-height: 1.45;
   }
 
-  /* Structural Rhythm */
-  .campaign-wrapper section {
-    margin-bottom: 40px; 
+  .campaign-wrapper .hero-hook {
+    font-size: 0.99em !important;
+    color: #2c2c2c !important;
+    margin: 0 0 24px 0 !important;
   }
 
-  .campaign-wrapper section:last-of-type {
-    margin-bottom: 0; 
-  }
-
-  .campaign-wrapper h2 {
-    font-size: 1.2em !important;
-    text-transform: uppercase;
-    font-weight: bold;
-    text-decoration: underline;
-    margin: 0 0 15px 0 !important;
-  }
-
-  .campaign-wrapper p {
-    font-size: 1em !important;
-    margin: 0 0 20px 0 !important;
-  }
-
-  /* Typewriter Lists */
-  .campaign-wrapper .platform-list {
-    list-style-type: none !important;
-    margin: 15px 0 25px 0 !important;
-    padding: 0 !important;
-  }
-
-  .campaign-wrapper .platform-list li {
-    margin-bottom: 10px !important;
-    padding-left: 20px !important;
-    position: relative;
-  }
-
-  .campaign-wrapper .platform-list li::before {
-    content: ">";
-    position: absolute;
-    left: 0;
-  }
-  
-  /* Action Box - Simplified */
-  .campaign-wrapper .action-box {
-    border: 1px dashed #111;
-    padding: 25px;
-    margin: 30px 0;
-  }
-
-  /* Photo Attachment - Restored to Color */
-  .campaign-wrapper .photo-wrapper {
-    margin-top: 30px;
+  .campaign-wrapper .hero-actions {
     display: flex;
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
   }
 
-  .campaign-wrapper .photo-item img {
-    max-width: 100%;
+  .campaign-wrapper .scroll-cue {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #333 !important;
+    text-decoration: none !important;
+    border-bottom: 1.5px dashed #555;
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .campaign-wrapper .scroll-cue:hover {
+    color: #c62828 !important;
+    border-color: #c62828;
+  }
+
+  /* Pinned Field Photo Card */
+  .campaign-wrapper .hero-photo-card {
+    position: relative;
+    background-color: #ffffff;
+    border: 1.5px solid #161616;
+    padding: 10px 10px 14px;
+    box-shadow: 6px 6px 0px #73C0E6;
+    transform: rotate(1deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Subtle Archival Tape Strip */
+  .campaign-wrapper .hero-photo-card::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 78px;
+    height: 20px;
+    background-color: rgba(236, 228, 206, 0.82);
+    border: 1px solid rgba(22, 22, 22, 0.16);
+    pointer-events: none;
+  }
+
+  .campaign-wrapper .hero-photo-card:hover {
+    transform: rotate(0deg);
+    box-shadow: 8px 8px 0px #73C0E6;
+  }
+
+  .campaign-wrapper .hero-photo-card img {
+    width: 100%;
     height: auto;
-    border: 1px solid #111;
     display: block;
+    border: 1px solid #d8d5cc;
   }
 
   .campaign-wrapper .photo-caption {
     display: block;
-    font-size: 0.85em;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75em;
+    line-height: 1.45;
+    color: #333;
     margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #ccc;
   }
 
-  /* Text-Based Buttons */
-  .campaign-wrapper .type-button {
-    background: transparent;
-    color: #111;
-    text-decoration: none;
-    font-weight: bold;
+  /* Quick Audit Stats Bar */
+  .campaign-wrapper .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 2px solid #161616;
+    border-bottom: 2px solid #161616;
+    background-color: #f2eee4;
+    margin: 0;
+  }
+
+  .campaign-wrapper .proof-item {
+    padding: 16px 18px;
+    border-right: 1px dashed #161616;
+  }
+
+  .campaign-wrapper .proof-item:last-child {
+    border-right: none;
+  }
+
+  .campaign-wrapper .proof-number {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #c62828;
+    line-height: 1.1;
+    margin-bottom: 5px;
+  }
+
+  .campaign-wrapper .proof-label {
+    display: block;
+    font-size: 0.84em;
+    color: #222;
+    line-height: 1.35;
+  }
+
+  /* Quick-Jump Dossier Index */
+  .campaign-wrapper .dossier-index {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 12px 16px;
+    margin: 0 0 42px 0;
+    background-color: #ffffff;
+    border: 1px solid #161616;
+    border-top: none;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74em;
     text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .campaign-wrapper .index-label {
+    font-weight: 700;
+    color: #666;
+    margin-right: 4px;
+  }
+
+  .campaign-wrapper .index-link {
+    color: #161616 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    padding: 2px 4px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .campaign-wrapper .index-link:hover {
+    background-color: #161616;
+    color: #faf8f3 !important;
+  }
+
+  /* Sections & Typography */
+  .campaign-wrapper section {
+    margin-bottom: 48px;
+    scroll-margin-top: 90px;
+  }
+
+  .campaign-wrapper section:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .campaign-wrapper .section-kicker {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.76em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c62828;
+    margin-bottom: 4px;
+  }
+
+  .campaign-wrapper h2 {
+    font-family: "IBM Plex Mono", "Courier New", monospace !important;
+    font-size: 1.35em !important;
+    text-transform: uppercase;
+    font-weight: 700 !important;
+    color: #111 !important;
+    margin: 0 0 18px 0 !important;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #161616;
+    line-height: 1.25 !important;
+  }
+
+  .campaign-wrapper p {
+    font-size: 1.02em !important;
+    margin: 0 0 18px 0 !important;
+    color: #1f1f1f !important;
+  }
+
+  .campaign-wrapper p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .campaign-wrapper .lede-text {
+    font-size: 1.12em !important;
+    font-weight: 500;
+    color: #111 !important;
+    line-height: 1.6;
+  }
+
+  /* High-Contrast Dark Carbon Box */
+  .campaign-wrapper .action-box {
+    background-color: #161616;
+    color: #faf8f3;
+    border-left: 6px solid #73C0E6;
+    box-shadow: 6px 6px 0px rgba(22, 22, 22, 0.14);
+    padding: 32px 34px;
+    margin: 46px 0;
+  }
+
+  .campaign-wrapper .action-box .section-kicker {
+    color: #73C0E6;
+  }
+
+  .campaign-wrapper .action-box h2 {
+    color: #faf8f3 !important;
+    border-bottom: 1px dashed rgba(250, 248, 243, 0.35);
+  }
+
+  .campaign-wrapper .action-box p {
+    color: #e6e2d9 !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* Editorial Callout Quote */
+  .campaign-wrapper .editorial-callout {
+    border-left: 4px solid #73C0E6;
+    border-top: 1px dashed #c8c4b8;
+    border-bottom: 1px dashed #c8c4b8;
+    background-color: #f2eee4;
+    padding: 16px 22px;
+    margin: 22px 0 0 0 !important;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.96em !important;
+    font-weight: 600;
+    color: #111 !important;
+  }
+
+  /* 2-Column Receipts Ledger */
+  .campaign-wrapper .receipts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin: 22px 0;
+  }
+
+  .campaign-wrapper .receipt-card {
+    background-color: #ffffff;
+    border: 1.5px solid #161616;
+    box-shadow: 4px 4px 0px rgba(22, 22, 22, 0.08);
+    padding: 22px 22px 20px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .campaign-wrapper .receipt-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0px rgba(22, 22, 22, 0.12);
+  }
+
+  .campaign-wrapper .receipt-card-title {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.86em !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #c62828 !important;
+    border-bottom: 1.5px solid #161616;
+    padding-bottom: 10px;
+    margin: 0 0 14px 0 !important;
+  }
+
+  /* Lists */
+  .campaign-wrapper .platform-list {
+    list-style-type: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .campaign-wrapper .platform-list li {
+    font-size: 0.94em !important;
+    line-height: 1.52;
+    margin-bottom: 12px !important;
+    padding-left: 18px !important;
+    position: relative;
+  }
+
+  .campaign-wrapper .platform-list li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .campaign-wrapper .platform-list li::before {
+    content: ">";
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 700;
+    color: #c62828;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .campaign-wrapper .resume-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background-color: #f2eee4;
+    border: 1.5px dashed #161616;
+    padding: 14px 20px;
+    font-size: 0.95em;
+  }
+
+  /* 82% Direct Line Feature */
+  .campaign-wrapper .talk-grid {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 24px;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1.5px solid #161616;
+    box-shadow: 4px 4px 0px #73C0E6;
+    padding: 24px;
+    margin-top: 20px;
+  }
+
+  .campaign-wrapper .stat-callout {
+    text-align: center;
+    border-right: 1px dashed #161616;
+    padding-right: 20px;
+  }
+
+  .campaign-wrapper .stat-big {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 2.85em;
+    font-weight: 700;
+    line-height: 1;
+    color: #c62828;
+  }
+
+  .campaign-wrapper .stat-sub {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #444;
+    margin-top: 6px;
+  }
+
+  /* Tactile Stamp Buttons */
+  .campaign-wrapper .type-button {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.87em;
+    background-color: #161616;
+    color: #faf8f3 !important;
+    text-decoration: none !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     display: inline-block;
-    border: 1px solid #111;
-    padding: 8px 16px;
-    margin-top: 10px;
+    border: 2px solid #161616;
+    box-shadow: 3px 3px 0px #c62828;
+    padding: 11px 20px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
 
   .campaign-wrapper .type-button:hover {
-    background-color: #111;
-    color: #f9f8f4;
+    background-color: #c62828;
+    border-color: #c62828;
+    color: #faf8f3 !important;
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px #161616;
+  }
+
+  .campaign-wrapper .type-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px #161616;
+  }
+
+  .campaign-wrapper .action-box .type-button {
+    background-color: #faf8f3;
+    color: #161616 !important;
+    border-color: #faf8f3;
+    box-shadow: 3px 3px 0px #73C0E6;
+  }
+
+  .campaign-wrapper .action-box .type-button:hover {
+    background-color: #73C0E6;
+    border-color: #73C0E6;
+    color: #111 !important;
+    box-shadow: 2px 2px 0px #faf8f3;
   }
 
   /* Footer & Custom Chicago Rose Flag Logo */
   .campaign-wrapper .footer {
-    margin-top: 50px;
-    padding-top: 30px;
-    border-top: 1px dashed #111;
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px dashed #161616;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
   }
 
   .campaign-wrapper .chicago-rose-flag {
@@ -160,7 +568,8 @@
     width: 240px;
     height: 140px;
     background-color: #fdfbf7;
-    border: 2px solid #1a1a1a;
+    border: 2px solid #161616;
+    box-shadow: 5px 5px 0px rgba(22, 22, 22, 0.12);
   }
 
   .campaign-wrapper .flag-stripe-white {
@@ -169,10 +578,9 @@
 
   .campaign-wrapper .flag-stripe-blue {
     flex: 1.2;
-    background-color: #73C0E6; 
-    border-top: 2px solid #1a1a1a;
-    border-bottom: 2px solid #1a1a1a;
-    box-sizing: border-box;
+    background-color: #73C0E6;
+    border-top: 2px solid #161616;
+    border-bottom: 2px solid #161616;
   }
 
   .campaign-wrapper .flag-stripe-center {
@@ -184,37 +592,165 @@
     padding: 0 10px;
   }
 
+  .campaign-wrapper .back-top {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #555 !important;
+    text-decoration: none !important;
+    border-bottom: 1px dashed #888;
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .campaign-wrapper .back-top:hover {
+    color: #c62828 !important;
+    border-color: #c62828;
+  }
+
   /* Mobile Adjustments */
   @media (max-width: 768px) {
-    .campaign-wrapper .typewriter-page {
-      padding: 30px 20px;
+    .campaign-wrapper {
+      padding: 16px 6px;
     }
+
+    .campaign-wrapper .typewriter-page {
+      padding: 24px 18px 34px;
+      box-shadow: 4px 4px 0px rgba(22, 22, 22, 0.1);
+    }
+
+    .campaign-wrapper .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .campaign-wrapper .hero-photo-card {
+      transform: none;
+      max-width: 380px;
+      margin: 6px auto 0;
+    }
+
     .campaign-wrapper h1 {
-      font-size: 1.5em !important;
+      font-size: 1.7em !important;
+    }
+
+    .campaign-wrapper .proof-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .campaign-wrapper .proof-item {
+      border-right: none;
+      border-bottom: 1px dashed #161616;
+      padding: 12px 16px;
+    }
+
+    .campaign-wrapper .proof-item:last-child {
+      border-bottom: none;
+    }
+
+    .campaign-wrapper .dossier-index {
+      font-size: 0.72em;
+      gap: 6px 10px;
+    }
+
+    .campaign-wrapper .receipts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .campaign-wrapper .action-box {
+      padding: 24px 20px;
+    }
+
+    .campaign-wrapper .talk-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .campaign-wrapper .stat-callout {
+      border-right: none;
+      border-bottom: 1px dashed #161616;
+      padding-right: 0;
+      padding-bottom: 14px;
     }
   }
 </style>
 
-<div class="campaign-wrapper">
+<div class="campaign-wrapper" id="campaign-top">
   <div class="typewriter-page">
-    
-    <header>
-      <h1>ADAM EDWARD CORNELIUS <span class="red-ink">[RETIRED] CPA</span></h1>
-      <p class="subtitle">Auditing the Machinery, Preserving the Neighborhood.</p>
+
+    <!-- Top Dossier Strip -->
+    <div class="dossier-meta">
+      <span>CHICAGO CITY COUNCIL // CANDIDATE BRIEF</span>
+      <span class="meta-pill"><span class="live-dot" aria-hidden="true"></span>OPEN-SOURCE CAMPAIGN</span>
+    </div>
+
+    <!-- Hero with Name, [RETIRED] CPA Underneath, & Photo Near Top -->
+    <header class="hero-grid">
+      <div class="hero-copy">
+        <h1>ADAM EDWARD CORNELIUS</h1>
+        <div class="credential-line">[RETIRED] CPA</div>
+        <p class="subtitle">Auditing the Machinery, Preserving the Neighborhood.</p>
+        <p class="hero-hook">
+          15 years tracking down financial leaks and institutional fraud—now running to protect neighborhood budgets, defend everyone's rights, and keep Chicago wonderfully weird.
+        </p>
+        <div class="hero-actions">
+          <a href="https://discord.gg/RDEXSVpXe4" class="type-button" target="_blank" rel="noopener noreferrer">[ ENTER CAMPAIGN DISCORD ]</a>
+          <a href="#beyond-posturing" class="scroll-cue">Read the full brief ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-card">
+        <img src="https://i.imgur.com/gZSqneF.jpeg" alt="Adam Cornelius - Pride Parade Route">
+        <span class="photo-caption">
+          <strong>FIELD NOTES:</strong> June 28, 2026. Out on the streets along the Chicago Pride Parade route.
+        </span>
+      </div>
     </header>
 
+    <!-- Scannable Proof Bar -->
+    <div class="proof-strip">
+      <div class="proof-item">
+        <span class="proof-number">15 YRS</span>
+        <span class="proof-label">Corporate CPA, forensic auditing &amp; fraud detection</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-number">100%</span>
+        <span class="proof-label">Open-source grassroots campaign workspace</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-number">82%</span>
+        <span class="proof-label">Verified chance I pick up the phone myself</span>
+      </div>
+    </div>
+
+    <!-- Compact Section Index to Invite Scrolling -->
+    <nav class="dossier-index" aria-label="Brief sections">
+      <span class="index-label">INDEX:</span>
+      <a href="#beyond-posturing" class="index-link">01 Pitch</a>
+      <a href="#transparent-campaign" class="index-link">02 Discord</a>
+      <a href="#seat-at-table" class="index-link">03 Representation</a>
+      <a href="#receipts" class="index-link">04 Receipts</a>
+      <a href="#direct-line" class="index-link">05 82% Direct Line</a>
+      <a href="#track-record" class="index-link">06 Track Record</a>
+    </nav>
+
     <main>
-      <section>
+      <section id="beyond-posturing">
+        <span class="section-kicker">01 // THE PITCH</span>
         <h2>BEYOND THE POSTURING</h2>
-        <p>
-          Let’s be real for a second: our local political arena is full of folks who are incredibly skilled at performing solidarity online, but completely lost when handed a city ledger. Performative rhetoric doesn't make the #9 bus come on time. Empty posturing doesn’t repair that year-old pothole you've ruined two bike tires on. 
+        <p class="lede-text">
+          Let’s be real for a second: our local political arena is full of folks who are incredibly skilled at performing solidarity online, but completely lost when handed a city ledger. Performative rhetoric doesn't make the #9 bus come on time. Empty posturing doesn’t repair that year-old pothole you've ruined two bike tires on.
         </p>
         <p>
           I spent <strong>15 years working as a corporate CPA</strong>. I’ve spent my career tracking down shady deals and outright fraud in city contracts, finding where money was leaking, and rebuilding the safeguards so it doesn't happen again. As your alderman, my promise is simple: protect our money, defend everyone's rights, and preserve the wonderfully weird character of the neighborhoods we love.
         </p>
       </section>
 
-      <section class="action-box">
+      <section id="transparent-campaign" class="action-box">
+        <span class="section-kicker">02 // OPEN WORKSPACE</span>
         <h2>A TRANSPARENT CAMPAIGN</h2>
         <p>
           No backroom consultants, no polished corporate filters. We are running this campaign on an entirely open-source model because transparency is the bedrock of community trust. Want to see how a grassroots municipal campaign actually pieces itself together? Join our workspace.
@@ -222,58 +758,70 @@
         <a href="https://discord.gg/RDEXSVpXe4" class="type-button" target="_blank" rel="noopener noreferrer">[ ENTER CAMPAIGN DISCORD ]</a>
       </section>
 
-      <section>
+      <section id="seat-at-table">
+        <span class="section-kicker">03 // REPRESENTATION</span>
         <h2>A SEAT AT THE TABLE</h2>
         <p>
-          True systemic representation isn't passive—it requires an intentional space at the table. I am running to bring an out, visible, and unapologetic bisexual voice to the Chicago City Council. By joining and expanding Chicago’s historic LGBTQ+ aldermanic caucus, my focus will be turning shared community experiences into tangible, line-item budget protections. Equity means making sure the floor beneath everyone is structurally sound.
+          True systemic representation isn't passive—it requires an intentional space at the table. I am running to bring an out, visible, and unapologetic bisexual voice to the Chicago City Council. By joining and expanding Chicago’s historic LGBTQ+ aldermanic caucus, my focus will be turning shared community experiences into tangible, line-item budget protections.
         </p>
-        
-        <div class="photo-wrapper">
-          <div class="photo-item">
-            <img src="https://i.imgur.com/gZSqneF.jpeg" alt="Adam Cornelius - Pride Parade Route" loading="lazy">
-            <span class="photo-caption">
-              <strong>FIELD NOTES:</strong> June 28, 2026. Out on the streets along the Chicago Pride Parade route.
-            </span>
+        <p class="editorial-callout">
+          Equity means making sure the floor beneath everyone is structurally sound.
+        </p>
+      </section>
+
+      <section id="receipts">
+        <span class="section-kicker">04 // CREDENTIALS</span>
+        <h2>BRINGING THE RECEIPTS</h2>
+        <p>Before asking for your vote, I believe in showing the receipts. Here is a transparent look at my professional background and where my energy goes today:</p>
+
+        <div class="receipts-grid">
+          <div class="receipt-card">
+            <p class="receipt-card-title">WHAT I'M WORKING ON NOW</p>
+            <ul class="platform-list">
+              <li><strong>Guest Pre-K Teacher:</strong> Chicago Public Schools.</li>
+              <li><strong><a href="https://tech.dsausa.org/" target="_blank" rel="noopener noreferrer">National Technology Committee</a>:</strong> Democratic Socialists of America (DSA).</li>
+              <li><strong><a href="https://education.dsausa.org/" target="_blank" rel="noopener noreferrer">National Political Education Commission</a>:</strong> Democratic Socialists of America (DSA).</li>
+              <li><strong>Board Governor &amp; Finance Committee:</strong> Blue Lake Springs Homeowners Association.</li>
+              <li><strong>Slack Moderation Team:</strong> <a href="https://go.abdulforsenate.com/" target="_blank" rel="noopener noreferrer">Abdul for Senate</a>. (Note: This role does not indicate an endorsement from Dr. Abdul El-Sayed.)</li>
+            </ul>
           </div>
+
+          <div class="receipt-card">
+            <p class="receipt-card-title">PAST EXPERIENCE</p>
+            <ul class="platform-list">
+              <li><strong>Corporate CPA:</strong> 15 years of forensic accounting, institutional auditing, and structural financial management.</li>
+              <li><strong>Founder &amp; Owner:</strong> <a href="https://www.pocz.cc" target="_blank" rel="noopener noreferrer">Cornelius Codes LLC</a>, a software education and consulting company.</li>
+              <li><strong>Philanthropic Founder:</strong> The Charlie Asher Cornelius Foundation and The Anna Solkowski Foundation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="resume-bar">
+          <span>Want the complete professional history?</span>
+          <a href="https://pocz.cc/resume" target="_blank" rel="noopener noreferrer" class="red-ink mono" style="font-weight: 700;">VIEW FULL RESUME: pocz.cc/resume &rarr;</a>
         </div>
       </section>
 
-      <section>
-        <h2>BRINGING THE RECEIPTS</h2>
-        <p>Before asking for your vote, I believe in showing the receipts. Here is a transparent look at my professional background and where my energy goes today:</p>
-        
-        <p class="red-ink"><strong>WHAT I'M WORKING ON NOW:</strong></p>
-        <ul class="platform-list">
-          <li><strong>Guest Pre-K Teacher:</strong> Chicago Public Schools.</li>
-          <li><strong><a href="https://tech.dsausa.org/" target="_blank" rel="noopener noreferrer">National Technology Committee</a>:</strong> Democratic Socialists of America (DSA).</li>
-          <li><strong><a href="https://education.dsausa.org/" target="_blank" rel="noopener noreferrer">National Political Education Commission</a>:</strong> Democratic Socialists of America (DSA).</li>
-          <li><strong>Board Governor & Finance Committee:</strong> Blue Lake Springs Homeowners Association.</li>
-          <li><strong>Slack Moderation Team:</strong> <a href="https://go.abdulforsenate.com/" target="_blank" rel="noopener noreferrer">Abdul for Senate</a>. (Note: This role does not indicate an endorsement from Dr. Abdul El-Sayed.)</li>
-        </ul>
-
-        <p class="red-ink"><strong>PAST EXPERIENCE:</strong></p>
-        <ul class="platform-list">
-          <li><strong>Corporate CPA:</strong> 15 years of forensic accounting, institutional auditing, and structural financial management.</li>
-          <li><strong>Founder & Owner:</strong> <a href="https://www.pocz.cc" target="_blank" rel="noopener noreferrer">Cornelius Codes LLC</a>, a software education and consulting company.</li>
-          <li><strong>Philanthropic Founder:</strong> The Charlie Asher Cornelius Foundation and The Anna Solkowski Foundation.</li>
-        </ul>
-        <p>
-          For a complete look at my professional history, view my full resume at: <br>
-          <a href="https://pocz.cc/resume" target="_blank" rel="noopener noreferrer" class="red-ink" style="font-weight: bold;">pocz.cc/resume</a>.
-        </p>
-      </section>
-
-      <section>
+      <section id="direct-line">
+        <span class="section-kicker">05 // ACCESSIBILITY</span>
         <h2>LET'S ACTUALLY TALK</h2>
         <p>
-          It's hard to focus on a real neighborhood if your perspective is consumed by an endless digital loop. To make sure my mind is locked onto actual constituent concerns, I keep my standard text notifications completely turned off. When I am auditing an institutional spreadsheet or listening to a neighbor on their porch, I am entirely present. 
+          It's hard to focus on a real neighborhood if your perspective is consumed by an endless digital loop. To make sure my mind is locked onto actual constituent concerns, I keep my standard text notifications completely turned off. When I am auditing an institutional spreadsheet or listening to a neighbor on their porch, I am entirely present.
         </p>
-        <p>
-          But transparency requires accessibility. My voice line is completely active: call the mobile number listed in the footer, and there is an 82% verified chance I'll answer the phone myself.
-        </p>
+
+        <div class="talk-grid">
+          <div class="stat-callout">
+            <span class="stat-big">82%</span>
+            <span class="stat-sub">Verified Live Answer Rate</span>
+          </div>
+          <p>
+            Transparency requires accessibility. My voice line is completely active: call the mobile number listed in the footer, and there is an <strong>82% verified chance I'll answer the phone myself</strong>.
+          </p>
+        </div>
       </section>
 
-      <section>
+      <section id="track-record">
+        <span class="section-kicker">06 // TRACK RECORD</span>
         <h2>PROVEN EXPERIENCE</h2>
         <p>
           This isn't an abstract theory or an academic study. During my time in Arnold, California, I worked on the ground to execute a historic breakthrough—becoming the first Democratic Socialists of America (DSA) candidate to secure a municipal Board Governor position in the State of California, County of Calaveras. I know how to organize, I know how the math ties out, and I'm ready to bring that practical, defensive perspective straight into the Chicago City Council.
@@ -295,6 +843,7 @@
         <div class="flag-stripe-blue"></div>
         <div class="flag-stripe-white"></div>
       </div>
+      <a href="#campaign-top" class="back-top">Back to top ↑</a>
     </footer>
 
   </div>
