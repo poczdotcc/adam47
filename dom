@@ -1,0 +1,301 @@
+<style>
+  /* Base Wrapper & Scope Isolation */
+  .campaign-wrapper {
+    background-color: transparent;
+    padding: 40px 10px;
+    box-sizing: border-box;
+  }
+  
+  .campaign-wrapper *, .campaign-wrapper *:before, .campaign-wrapper *:after {
+    box-sizing: inherit;
+  }
+
+  /* The Paper Document - Raw Typewriter Style */
+  .campaign-wrapper .typewriter-page {
+    max-width: 760px;
+    margin: 0 auto;
+    background-color: #f9f8f4; /* Clean, slightly aged paper */
+    padding: 60px;
+    font-family: "Courier", "Courier New", monospace;
+    color: #111; /* Sharp typewriter ink */
+    line-height: 1.6;
+    text-align: left; /* Typewriters do not justify text */
+  }
+
+  /* Link Styling for Typewriter Feel */
+  .campaign-wrapper a:not(.type-button) {
+    color: #111;
+    text-decoration: underline;
+  }
+
+  /* Red Ribbon Ink */
+  .campaign-wrapper .red-ink {
+    color: #d32f2f !important;
+  }
+  
+  .campaign-wrapper a.red-ink:hover {
+    background-color: #d32f2f;
+    color: #f9f8f4 !important;
+    text-decoration: none;
+  }
+
+  /* Simple Header */
+  .campaign-wrapper header {
+    margin-bottom: 40px;
+    border-bottom: 1px dashed #111;
+    padding-bottom: 20px;
+  }
+
+  .campaign-wrapper h1 {
+    font-size: 1.8em !important;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin: 0 0 10px 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  .campaign-wrapper .subtitle {
+    font-size: 1em;
+    margin: 0;
+  }
+
+  /* Structural Rhythm */
+  .campaign-wrapper section {
+    margin-bottom: 40px; 
+  }
+
+  .campaign-wrapper section:last-of-type {
+    margin-bottom: 0; 
+  }
+
+  .campaign-wrapper h2 {
+    font-size: 1.2em !important;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-decoration: underline;
+    margin: 0 0 15px 0 !important;
+  }
+
+  .campaign-wrapper p {
+    font-size: 1em !important;
+    margin: 0 0 20px 0 !important;
+  }
+
+  /* Typewriter Lists */
+  .campaign-wrapper .platform-list {
+    list-style-type: none !important;
+    margin: 15px 0 25px 0 !important;
+    padding: 0 !important;
+  }
+
+  .campaign-wrapper .platform-list li {
+    margin-bottom: 10px !important;
+    padding-left: 20px !important;
+    position: relative;
+  }
+
+  .campaign-wrapper .platform-list li::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+  }
+  
+  /* Action Box - Simplified */
+  .campaign-wrapper .action-box {
+    border: 1px dashed #111;
+    padding: 25px;
+    margin: 30px 0;
+  }
+
+  /* Photo Attachment - Restored to Color */
+  .campaign-wrapper .photo-wrapper {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .campaign-wrapper .photo-item img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #111;
+    display: block;
+  }
+
+  .campaign-wrapper .photo-caption {
+    display: block;
+    font-size: 0.85em;
+    margin-top: 10px;
+  }
+
+  /* Text-Based Buttons */
+  .campaign-wrapper .type-button {
+    background: transparent;
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+    border: 1px solid #111;
+    padding: 8px 16px;
+    margin-top: 10px;
+  }
+
+  .campaign-wrapper .type-button:hover {
+    background-color: #111;
+    color: #f9f8f4;
+  }
+
+  /* Footer & Custom Chicago Rose Flag Logo */
+  .campaign-wrapper .footer {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px dashed #111;
+    display: flex;
+    justify-content: center;
+  }
+
+  .campaign-wrapper .chicago-rose-flag {
+    display: flex;
+    flex-direction: column;
+    width: 240px;
+    height: 140px;
+    background-color: #fdfbf7;
+    border: 2px solid #1a1a1a;
+  }
+
+  .campaign-wrapper .flag-stripe-white {
+    flex: 1;
+  }
+
+  .campaign-wrapper .flag-stripe-blue {
+    flex: 1.2;
+    background-color: #73C0E6; 
+    border-top: 2px solid #1a1a1a;
+    border-bottom: 2px solid #1a1a1a;
+    box-sizing: border-box;
+  }
+
+  .campaign-wrapper .flag-stripe-center {
+    flex: 2;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    font-size: 26px;
+    padding: 0 10px;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 768px) {
+    .campaign-wrapper .typewriter-page {
+      padding: 30px 20px;
+    }
+    .campaign-wrapper h1 {
+      font-size: 1.5em !important;
+    }
+  }
+</style>
+
+<div class="campaign-wrapper">
+  <div class="typewriter-page">
+    
+    <header>
+      <h1>ADAM EDWARD CORNELIUS <span class="red-ink">[RETIRED] CPA</span></h1>
+      <p class="subtitle">Auditing the Machinery, Preserving the Neighborhood.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>BEYOND THE POSTURING</h2>
+        <p>
+          Let’s be real for a second: our local political arena is full of folks who are incredibly skilled at performing solidarity online, but completely lost when handed a city ledger. Performative rhetoric doesn't make the #9 bus come on time. Empty posturing doesn’t repair that year-old pothole you've ruined two bike tires on. 
+        </p>
+        <p>
+          I spent <strong>15 years working as a corporate CPA</strong>. I’ve spent my career tracking down shady deals and outright fraud in city contracts, finding where money was leaking, and rebuilding the safeguards so it doesn't happen again. As your alderman, my promise is simple: protect our money, defend everyone's rights, and preserve the wonderfully weird character of the neighborhoods we love.
+        </p>
+      </section>
+
+      <section class="action-box">
+        <h2>A TRANSPARENT CAMPAIGN</h2>
+        <p>
+          No backroom consultants, no polished corporate filters. We are running this campaign on an entirely open-source model because transparency is the bedrock of community trust. Want to see how a grassroots municipal campaign actually pieces itself together? Join our workspace.
+        </p>
+        <a href="https://discord.gg/RDEXSVpXe4" class="type-button" target="_blank" rel="noopener noreferrer">[ ENTER CAMPAIGN DISCORD ]</a>
+      </section>
+
+      <section>
+        <h2>A SEAT AT THE TABLE</h2>
+        <p>
+          True systemic representation isn't passive—it requires an intentional space at the table. I am running to bring an out, visible, and unapologetic bisexual voice to the Chicago City Council. By joining and expanding Chicago’s historic LGBTQ+ aldermanic caucus, my focus will be turning shared community experiences into tangible, line-item budget protections. Equity means making sure the floor beneath everyone is structurally sound.
+        </p>
+        
+        <div class="photo-wrapper">
+          <div class="photo-item">
+            <img src="https://i.imgur.com/gZSqneF.jpeg" alt="Adam Cornelius - Pride Parade Route" loading="lazy">
+            <span class="photo-caption">
+              <strong>FIELD NOTES:</strong> June 28, 2026. Out on the streets along the Chicago Pride Parade route.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>BRINGING THE RECEIPTS</h2>
+        <p>Before asking for your vote, I believe in showing the receipts. Here is a transparent look at my professional background and where my energy goes today:</p>
+        
+        <p class="red-ink"><strong>WHAT I'M WORKING ON NOW:</strong></p>
+        <ul class="platform-list">
+          <li><strong>Guest Pre-K Teacher:</strong> Chicago Public Schools.</li>
+          <li><strong><a href="https://tech.dsausa.org/" target="_blank" rel="noopener noreferrer">National Technology Committee</a>:</strong> Democratic Socialists of America (DSA).</li>
+          <li><strong><a href="https://education.dsausa.org/" target="_blank" rel="noopener noreferrer">National Political Education Commission</a>:</strong> Democratic Socialists of America (DSA).</li>
+          <li><strong>Board Governor & Finance Committee:</strong> Blue Lake Springs Homeowners Association.</li>
+          <li><strong>Slack Moderation Team:</strong> <a href="https://go.abdulforsenate.com/" target="_blank" rel="noopener noreferrer">Abdul for Senate</a>. (Note: This role does not indicate an endorsement from Dr. Abdul El-Sayed.)</li>
+        </ul>
+
+        <p class="red-ink"><strong>PAST EXPERIENCE:</strong></p>
+        <ul class="platform-list">
+          <li><strong>Corporate CPA:</strong> 15 years of forensic accounting, institutional auditing, and structural financial management.</li>
+          <li><strong>Founder & Owner:</strong> <a href="https://www.pocz.cc" target="_blank" rel="noopener noreferrer">Cornelius Codes LLC</a>, a software education and consulting company.</li>
+          <li><strong>Philanthropic Founder:</strong> The Charlie Asher Cornelius Foundation and The Anna Solkowski Foundation.</li>
+        </ul>
+        <p>
+          For a complete look at my professional history, view my full resume at: <br>
+          <a href="https://pocz.cc/resume" target="_blank" rel="noopener noreferrer" class="red-ink" style="font-weight: bold;">pocz.cc/resume</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>LET'S ACTUALLY TALK</h2>
+        <p>
+          It's hard to focus on a real neighborhood if your perspective is consumed by an endless digital loop. To make sure my mind is locked onto actual constituent concerns, I keep my standard text notifications completely turned off. When I am auditing an institutional spreadsheet or listening to a neighbor on their porch, I am entirely present. 
+        </p>
+        <p>
+          But transparency requires accessibility. My voice line is completely active: call the mobile number listed in the footer, and there is an 82% verified chance I'll answer the phone myself.
+        </p>
+      </section>
+
+      <section>
+        <h2>PROVEN EXPERIENCE</h2>
+        <p>
+          This isn't an abstract theory or an academic study. During my time in Arnold, California, I worked on the ground to execute a historic breakthrough—becoming the first Democratic Socialists of America (DSA) candidate to secure a municipal Board Governor position in the State of California, County of Calaveras. I know how to organize, I know how the math ties out, and I'm ready to bring that practical, defensive perspective straight into the Chicago City Council.
+        </p>
+        <a href="https://www.twoplustwo.com/Ask-Me-Anything/13v8c/From-30-Tabling-SNGs-to-Running-for-Chicago-Alderman-and-my-priors-on-BTC" class="type-button" target="_blank" rel="noopener noreferrer">[ OPEN PUBLIC RECORD / AMA ]</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="chicago-rose-flag" aria-label="Chicago Flag styled logo with roses">
+        <div class="flag-stripe-white"></div>
+        <div class="flag-stripe-blue"></div>
+        <div class="flag-stripe-center">
+          <span>🌹</span>
+          <span>🌹</span>
+          <span>🌹</span>
+          <span>🌹</span>
+        </div>
+        <div class="flag-stripe-blue"></div>
+        <div class="flag-stripe-white"></div>
+      </div>
+    </footer>
+
+  </div>
+</div>
