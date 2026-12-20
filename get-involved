@@ -1,0 +1,773 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Base Wrapper & Scope Isolation */
+  .campaign-wrapper {
+    background-color: transparent;
+    padding: 32px 12px;
+    box-sizing: border-box;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .campaign-wrapper *,
+  .campaign-wrapper *::before,
+  .campaign-wrapper *::after {
+    box-sizing: inherit;
+  }
+
+  /* Main Dossier Sheet (Matches Brief & Bio Pages) */
+  .campaign-wrapper .typewriter-page {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #faf8f3;
+    background-image: radial-gradient(rgba(22, 22, 22, 0.045) 1px, transparent 0);
+    background-size: 20px 20px;
+    border: 1.5px solid #161616;
+    border-top: 6px solid #73C0E6;
+    box-shadow: 9px 9px 0px rgba(22, 22, 22, 0.12);
+    padding: 40px 52px 48px;
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #161616;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  .campaign-wrapper .mono {
+    font-family: "IBM Plex Mono", "Courier New", Courier, monospace;
+  }
+
+  /* Inline Prose Links */
+  .campaign-wrapper p a {
+    color: #c62828 !important;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .campaign-wrapper p a:hover {
+    background-color: #c62828;
+    color: #faf8f3 !important;
+    text-decoration: none;
+  }
+
+  .campaign-wrapper a:focus-visible {
+    outline: 2px solid #c62828;
+    outline-offset: 3px;
+  }
+
+  /* Top File Metadata Bar */
+  .campaign-wrapper .dossier-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.76em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4f4f4f;
+    padding-bottom: 14px;
+    margin-bottom: 30px;
+    border-bottom: 1px dashed #161616;
+  }
+
+  .campaign-wrapper .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #161616;
+    color: #faf8f3;
+    padding: 4px 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .campaign-wrapper .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #73C0E6;
+    box-shadow: 0 0 0 0 rgba(115, 192, 230, 0.7);
+    animation: dossier-pulse 2.2s infinite;
+  }
+
+  @keyframes dossier-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(115, 192, 230, 0.75); }
+    70% { box-shadow: 0 0 0 6px rgba(115, 192, 230, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(115, 192, 230, 0); }
+  }
+
+  /* Page Header */
+  .campaign-wrapper header {
+    margin-bottom: 28px;
+  }
+
+  .campaign-wrapper h1 {
+    font-family: "IBM Plex Mono", "Courier New", monospace !important;
+    font-size: 2.25em !important;
+    text-transform: uppercase;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em;
+    color: #111 !important;
+    margin: 0 0 12px 0 !important;
+    line-height: 1.1 !important;
+  }
+
+  .campaign-wrapper .credential-line {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.9em;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #c62828;
+    background-color: rgba(198, 40, 40, 0.07);
+    border-left: 3.5px solid #c62828;
+    padding: 5px 12px;
+    margin: 0;
+  }
+
+  /* Scannable Proof Strip */
+  .campaign-wrapper .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 2px solid #161616;
+    border-bottom: 2px solid #161616;
+    background-color: #f2eee4;
+    margin: 0;
+  }
+
+  .campaign-wrapper .proof-item {
+    padding: 16px 18px;
+    border-right: 1px dashed #161616;
+  }
+
+  .campaign-wrapper .proof-item:last-child {
+    border-right: none;
+  }
+
+  .campaign-wrapper .proof-item.proof-featured {
+    background-color: #ffffff;
+    box-shadow: inset 0 4px 0 #73C0E6;
+  }
+
+  .campaign-wrapper .proof-number {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.32em;
+    font-weight: 700;
+    color: #c62828;
+    line-height: 1.15;
+    margin-bottom: 5px;
+  }
+
+  .campaign-wrapper .proof-featured .proof-number {
+    color: #161616;
+  }
+
+  .campaign-wrapper .proof-label {
+    display: block;
+    font-size: 0.84em;
+    color: #222;
+    line-height: 1.38;
+  }
+
+  /* Compact Jump Index */
+  .campaign-wrapper .dossier-index {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 12px 16px;
+    margin: 0 0 42px 0;
+    background-color: #ffffff;
+    border: 1px solid #161616;
+    border-top: none;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .campaign-wrapper .index-label {
+    font-weight: 700;
+    color: #666;
+    margin-right: 4px;
+  }
+
+  .campaign-wrapper .index-link {
+    color: #161616 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    padding: 2px 4px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .campaign-wrapper .index-link:hover {
+    background-color: #161616;
+    color: #faf8f3 !important;
+  }
+
+  /* Sections & Typography */
+  .campaign-wrapper section {
+    margin-bottom: 46px;
+    scroll-margin-top: 90px;
+  }
+
+  .campaign-wrapper section:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .campaign-wrapper .section-kicker {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.76em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c62828;
+    margin-bottom: 4px;
+  }
+
+  .campaign-wrapper h2 {
+    font-family: "IBM Plex Mono", "Courier New", monospace !important;
+    font-size: 1.35em !important;
+    text-transform: uppercase;
+    font-weight: 700 !important;
+    color: #111 !important;
+    margin: 0 0 18px 0 !important;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #161616;
+    line-height: 1.25 !important;
+  }
+
+  .campaign-wrapper p {
+    font-size: 1.02em !important;
+    margin: 0 0 18px 0 !important;
+    color: #1f1f1f !important;
+  }
+
+  .campaign-wrapper p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .campaign-wrapper .lede-text {
+    font-size: 1.12em !important;
+    font-weight: 500;
+    color: #111 !important;
+    line-height: 1.6;
+  }
+
+  /* Tactile Action Button Stack */
+  .campaign-wrapper .button-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 28px 0 28px;
+  }
+
+  .campaign-wrapper .action-card-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    background-color: #ffffff;
+    color: #161616 !important;
+    text-decoration: none !important;
+    border: 2px solid #161616;
+    box-shadow: 4px 4px 0px #161616;
+    padding: 18px 22px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .campaign-wrapper .action-card-btn:hover {
+    background-color: #f2eee4;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #c62828;
+  }
+
+  .campaign-wrapper .action-card-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px #161616;
+  }
+
+  /* Primary Discord CTA Emphasis */
+  .campaign-wrapper .action-card-btn.btn-primary {
+    background-color: #161616;
+    color: #faf8f3 !important;
+    border-color: #161616;
+    box-shadow: 5px 5px 0px #73C0E6;
+  }
+
+  .campaign-wrapper .action-card-btn.btn-primary:hover {
+    background-color: #c62828;
+    border-color: #c62828;
+    box-shadow: 2px 2px 0px #161616;
+  }
+
+  .campaign-wrapper .btn-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .campaign-wrapper .btn-top-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .campaign-wrapper .btn-badge {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    background-color: #f2eee4;
+    border: 1px solid #161616;
+    color: #161616;
+  }
+
+  .campaign-wrapper .btn-primary .btn-badge {
+    background-color: #73C0E6;
+    border-color: #73C0E6;
+    color: #111;
+  }
+
+  .campaign-wrapper .btn-primary:hover .btn-badge {
+    background-color: #faf8f3;
+    border-color: #faf8f3;
+    color: #161616;
+  }
+
+  .campaign-wrapper .btn-kicker {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #c62828;
+  }
+
+  .campaign-wrapper .btn-primary .btn-kicker {
+    color: #73C0E6;
+  }
+
+  .campaign-wrapper .btn-primary:hover .btn-kicker {
+    color: #faf8f3;
+  }
+
+  .campaign-wrapper .btn-title {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.04em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+
+  .campaign-wrapper .btn-sub {
+    font-size: 0.89em;
+    color: #444;
+    line-height: 1.45;
+  }
+
+  .campaign-wrapper .btn-primary .btn-sub {
+    color: #ddd8cc;
+  }
+
+  .campaign-wrapper .btn-primary:hover .btn-sub {
+    color: #faf8f3;
+  }
+
+  .campaign-wrapper .btn-arrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.35em;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+
+  .campaign-wrapper .action-card-btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Editorial Reassurance Callout (Matches Brief & Bio Pages) */
+  .campaign-wrapper .editorial-callout {
+    border-left: 4px solid #73C0E6;
+    border-top: 1px dashed #c8c4b8;
+    border-bottom: 1px dashed #c8c4b8;
+    background-color: #f2eee4;
+    padding: 16px 22px;
+    margin: 0 !important;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.88em !important;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #161616 !important;
+  }
+
+  .campaign-wrapper .editorial-callout strong {
+    color: #c62828;
+  }
+
+  /* High-Contrast Dark Carbon Volunteer Showcase */
+  .campaign-wrapper .action-box {
+    background-color: #161616;
+    color: #faf8f3;
+    border-left: 6px solid #73C0E6;
+    box-shadow: 6px 6px 0px rgba(22, 22, 22, 0.14);
+    padding: 32px 34px;
+    margin: 44px 0 0;
+  }
+
+  .campaign-wrapper .action-box .section-kicker {
+    color: #73C0E6;
+  }
+
+  .campaign-wrapper .action-box h2 {
+    color: #faf8f3 !important;
+    border-bottom: 1px dashed rgba(250, 248, 243, 0.35);
+  }
+
+  .campaign-wrapper .action-box p {
+    color: #e6e2d9 !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* 3-Column Clickable Volunteer Cards inside Dark Box */
+  .campaign-wrapper .ways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .campaign-wrapper .way-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px dashed rgba(250, 248, 243, 0.3);
+    border-top: 3px solid #73C0E6;
+    padding: 18px 16px 15px;
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .campaign-wrapper .way-card:hover {
+    background-color: rgba(115, 192, 230, 0.13);
+    border-color: #73C0E6;
+    transform: translateY(-2px);
+  }
+
+  .campaign-wrapper .way-title {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.84em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #faf8f3;
+    margin-bottom: 7px;
+  }
+
+  .campaign-wrapper .way-desc {
+    display: block;
+    font-size: 0.86em;
+    line-height: 1.48;
+    color: #d5d0c5;
+  }
+
+  .campaign-wrapper .way-cta {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #73C0E6;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(250, 248, 243, 0.2);
+  }
+
+  .campaign-wrapper .way-card:hover .way-cta {
+    color: #faf8f3;
+  }
+
+  /* Footer & Custom Chicago Rose Flag Logo */
+  .campaign-wrapper .footer {
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px dashed #161616;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .campaign-wrapper .chicago-rose-flag {
+    display: flex;
+    flex-direction: column;
+    width: 240px;
+    height: 140px;
+    background-color: #fdfbf7;
+    border: 2px solid #161616;
+    box-shadow: 5px 5px 0px rgba(22, 22, 22, 0.12);
+  }
+
+  .campaign-wrapper .flag-stripe-white {
+    flex: 1;
+  }
+
+  .campaign-wrapper .flag-stripe-blue {
+    flex: 1.2;
+    background-color: #73C0E6;
+    border-top: 2px solid #161616;
+    border-bottom: 2px solid #161616;
+  }
+
+  .campaign-wrapper .flag-stripe-center {
+    flex: 2;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    font-size: 26px;
+    padding: 0 10px;
+  }
+
+  .campaign-wrapper .footer-stamp {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #444;
+  }
+
+  .campaign-wrapper .back-top {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #555 !important;
+    text-decoration: none !important;
+    border-bottom: 1px dashed #888;
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .campaign-wrapper .back-top:hover {
+    color: #c62828 !important;
+    border-color: #c62828;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 768px) {
+    .campaign-wrapper {
+      padding: 16px 6px;
+    }
+
+    .campaign-wrapper .typewriter-page {
+      padding: 24px 18px 34px;
+      box-shadow: 4px 4px 0px rgba(22, 22, 22, 0.1);
+    }
+
+    .campaign-wrapper h1 {
+      font-size: 1.7em !important;
+    }
+
+    .campaign-wrapper .proof-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .campaign-wrapper .proof-item {
+      border-right: none;
+      border-bottom: 1px dashed #161616;
+      padding: 12px 16px;
+    }
+
+    .campaign-wrapper .proof-item:last-child {
+      border-bottom: none;
+    }
+
+    .campaign-wrapper .dossier-index {
+      font-size: 0.72em;
+      gap: 6px 10px;
+    }
+
+    .campaign-wrapper .action-card-btn {
+      padding: 15px 16px;
+    }
+
+    .campaign-wrapper .action-box {
+      padding: 24px 18px;
+    }
+
+    .campaign-wrapper .ways-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="campaign-wrapper" id="join-top">
+  <div class="typewriter-page">
+
+    <!-- Top Dossier Strip -->
+    <div class="dossier-meta">
+      <span>47TH WARD // VOLUNTEER &amp; ORGANIZE</span>
+      <span class="meta-pill"><span class="live-dot" aria-hidden="true"></span>OPEN-SOURCE CAMPAIGN</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <h1>JOIN THE MOVEMENT</h1>
+      <div class="credential-line">Adam Edward Cornelius &bull; 47th Ward Grassroots</div>
+    </header>
+
+    <!-- Scannable Proof Strip -->
+    <div class="proof-strip">
+      <div class="proof-item">
+        <span class="proof-number">SINCE 2006</span>
+        <span class="proof-label">Organizing block by block across Chicagoland</span>
+      </div>
+      <div class="proof-item proof-featured">
+        <span class="proof-number">OPEN DISCORD</span>
+        <span class="proof-label">No consultants—jump straight into the live workspace</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-number">82% LIVE LINE</span>
+        <span class="proof-label">Call Adam directly—real conversations, no phone trees</span>
+      </div>
+    </div>
+
+    <!-- Compact Jump Index -->
+    <nav class="dossier-index" aria-label="Volunteer page sections">
+      <span class="index-label">INDEX:</span>
+      <a href="#get-connected" class="index-link">01 Get Connected</a>
+      <a href="#ways-to-help" class="index-link">02 Ways to Help</a>
+    </nav>
+
+    <main>
+      <section id="get-connected">
+        <span class="section-kicker">01 // PITCH IN</span>
+        <h2>BLOCK BY BLOCK IN THE 47TH</h2>
+
+        <p class="lede-text">
+          As residents of the 47th Ward, we know how special our community is. Adam has always believed that protecting our shared values starts right here, block by block. Since his first days canvassing back in <a href="https://en.wikipedia.org/wiki/Tammy_Duckworth" target="_blank" rel="noopener noreferrer">2006</a>, he's seen firsthand what happens when neighbors look out for one another.
+        </p>
+
+        <p>
+          If you have a few hours to spare during the week, or just want a good excuse to get out and walk the neighborhood, we are building a grassroots team that fits your schedule. <strong>Choose a path below to get connected—and if you’d rather skip the digital forms, just call Adam directly.</strong>
+        </p>
+
+        <!-- Tactile Action Card Stack -->
+        <div class="button-stack">
+          <a href="https://go.abdulforsenate.com" target="_blank" rel="noopener noreferrer" class="action-card-btn btn-primary">
+            <span class="btn-content">
+              <span class="btn-top-row">
+                <span class="btn-badge">START HERE</span>
+                <span class="btn-kicker">OUR DIGITAL NEIGHBORHOOD</span>
+              </span>
+              <span class="btn-title">[ JOIN THE CAMPAIGN DISCORD ]</span>
+              <span class="btn-sub">See how the campaign operates in real time and jump onto a neighborhood project.</span>
+            </span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="tel:+17736633546" class="action-card-btn">
+            <span class="btn-content">
+              <span class="btn-top-row">
+                <span class="btn-badge">VOICE</span>
+                <span class="btn-kicker">DIRECT LINE // 773.663.3546</span>
+              </span>
+              <span class="btn-title">[ CALL ADAM DIRECTLY ]</span>
+              <span class="btn-sub">Always happy to chat with a neighbor—skip the forms and dial straight in.</span>
+            </span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="mailto:intern@pocz.cc?subject=47th%20Ward%20Campaign%20-%20Let%27s%20Connect" class="action-card-btn">
+            <span class="btn-content">
+              <span class="btn-top-row">
+                <span class="btn-badge">EMAIL</span>
+                <span class="btn-kicker">INTERN@POCZ.CC</span>
+              </span>
+              <span class="btn-title">[ DROP US A NOTE ]</span>
+              <span class="btn-sub">Share your availability, your block, or a neighborhood issue you want on our radar.</span>
+            </span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <p class="editorial-callout">
+          <strong>NO-SPAM PROMISE:</strong> Reaching out won't drop you into a relentless fundraising blast list. Whether you have an hour a month or want to walk your precinct every weekend, you set the pace.
+        </p>
+      </section>
+
+      <section id="ways-to-help" class="action-box">
+        <span class="section-kicker">02 // VOLUNTEER OPPORTUNITIES</span>
+        <h2>WAYS TO HELP</h2>
+        <p>
+          Whether you enjoy getting some fresh air while knocking on doors, making phone calls from the comfort of your sunroom, or hosting a casual meet-and-greet on your patio, there's a spot for you here. Pick what fits your style below:
+        </p>
+
+        <div class="ways-grid">
+          <a href="mailto:intern@pocz.cc?subject=47th%20Ward%20Volunteer%20-%20Knocking%20on%20Doors" class="way-card">
+            <div>
+              <span class="way-title">01 // Knock on Doors</span>
+              <span class="way-desc">Walk the ward, get some fresh air, and talk face-to-face with neighbors on your block.</span>
+            </div>
+            <span class="way-cta">Walk with us &rarr;</span>
+          </a>
+
+          <a href="mailto:intern@pocz.cc?subject=47th%20Ward%20Volunteer%20-%20Sunroom%20Phone%20Calls" class="way-card">
+            <div>
+              <span class="way-title">02 // Sunroom Calls</span>
+              <span class="way-desc">Make neighborhood phone calls on your own schedule from the comfort of home.</span>
+            </div>
+            <span class="way-cta">Make calls &rarr;</span>
+          </a>
+
+          <a href="mailto:intern@pocz.cc?subject=47th%20Ward%20Volunteer%20-%20Host%20a%20Patio%20Meet-and-Greet" class="way-card">
+            <div>
+              <span class="way-title">03 // Patio Hangouts</span>
+              <span class="way-desc">Host a casual coffee or backyard meet-and-greet with folks from around the corner.</span>
+            </div>
+            <span class="way-cta">Host neighbors &rarr;</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="chicago-rose-flag" aria-label="Chicago Flag styled logo with roses">
+        <div class="flag-stripe-white"></div>
+        <div class="flag-stripe-blue"></div>
+        <div class="flag-stripe-center">
+          <span>🌹</span>
+          <span>🌹</span>
+          <span>🌹</span>
+          <span>🌹</span>
+        </div>
+        <div class="flag-stripe-blue"></div>
+        <div class="flag-stripe-white"></div>
+      </div>
+      <span class="footer-stamp">Rooted in the 47th Ward &bull; Chicago</span>
+      <a href="#join-top" class="back-top">Back to top ↑</a>
+    </footer>
+
+  </div>
+</div>
