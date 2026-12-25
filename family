@@ -1,0 +1,572 @@
+<!-- Squarespace Code Block: adam47.com/family -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+  #adam47-family-case {
+    max-width: 820px;
+    margin: 1.5rem auto;
+    padding: 2.25rem 2.5rem;
+    background-color: #f9f7f1;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0);
+    background-size: 16px 16px;
+    color: #1a1a1a;
+    border: 1px dashed #2b2b2b;
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    line-height: 1.68;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  #adam47-family-case * {
+    box-sizing: border-box;
+  }
+
+  /* Header */
+  #adam47-family-case .case-header {
+    border-bottom: 2px solid #1b4332;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  #adam47-family-case .case-kicker {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1b4332;
+    margin: 0 0 0.25rem 0;
+  }
+
+  #adam47-family-case h1 {
+    font-family: 'Special Elite', 'Courier Prime', monospace;
+    font-size: 1.95rem;
+    line-height: 1.15;
+    color: #1b4332;
+    margin: 0;
+  }
+
+  #adam47-family-case .docket-stamp {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1b4332;
+    border: 1.5px solid #1b4332;
+    padding: 0.2rem 0.55rem;
+    white-space: nowrap;
+  }
+
+  /* 3-Second Top Summary Box */
+  #adam47-family-case .quick-summary {
+    background-color: #1b4332;
+    color: #f9f7f1;
+    padding: 1.15rem 1.35rem;
+    margin: 0 0 1.6rem 0;
+    border: 1px solid #1b4332;
+  }
+
+  #adam47-family-case .quick-summary-label {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d8f3dc;
+    margin: 0 0 0.45rem 0;
+  }
+
+  #adam47-family-case .quick-summary p {
+    margin: 0 0 0.6rem 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  #adam47-family-case .quick-summary ul {
+    margin: 0.4rem 0 0 0;
+    padding-left: 1.2rem;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  #adam47-family-case .quick-summary li {
+    margin-bottom: 0.3rem;
+  }
+
+  #adam47-family-case .quick-summary li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Wikipedia-style Infobox */
+  #adam47-family-case .case-infobox {
+    float: right;
+    width: 265px;
+    margin: 0 0 1.25rem 1.75rem;
+    background-color: #f3efe4;
+    border: 1px dashed #1b4332;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  #adam47-family-case .infobox-title {
+    background-color: #1b4332;
+    color: #f9f7f1;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.45rem 0.6rem;
+  }
+
+  #adam47-family-case .case-infobox table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  #adam47-family-case .case-infobox th,
+  #adam47-family-case .case-infobox td {
+    padding: 0.45rem 0.65rem;
+    vertical-align: top;
+    border-top: 1px dotted #b8b2a3;
+    text-align: left;
+  }
+
+  #adam47-family-case .case-infobox th {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #1b4332;
+    width: 38%;
+  }
+
+  /* Body & Headings */
+  #adam47-family-case h2 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #1b4332;
+    margin: 1.6rem 0 0.6rem 0;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px dotted #1b4332;
+  }
+
+  #adam47-family-case p {
+    margin: 0 0 0.95rem 0;
+  }
+
+  #adam47-family-case ul.plain-list {
+    margin: 0.4rem 0 1.1rem 0;
+    padding-left: 1.3rem;
+  }
+
+  #adam47-family-case ul.plain-list li {
+    margin-bottom: 0.55rem;
+  }
+
+  /* Archival Pull-Quote */
+  #adam47-family-case blockquote.record-quote {
+    margin: 1rem 0 1.25rem 0;
+    padding: 0.75rem 1rem;
+    background-color: #f3efe4;
+    border-left: 3px solid #1b4332;
+    font-style: italic;
+    font-size: 14px;
+    color: #222;
+  }
+
+  #adam47-family-case blockquote.record-quote cite {
+    display: block;
+    margin-top: 0.35rem;
+    font-style: normal;
+    font-size: 12px;
+    color: #555;
+  }
+
+  /* Responsive YouTube Video Embed */
+  #adam47-family-case .video-box {
+    margin: 1.25rem 0 1.4rem 0;
+    padding: 0.9rem;
+    background-color: #f3efe4;
+    border: 1px dashed #1b4332;
+    clear: both;
+  }
+
+  #adam47-family-case .video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    background-color: #1a1a1a;
+  }
+
+  #adam47-family-case .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  #adam47-family-case .video-caption {
+    margin: 0.65rem 0 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  /* Compact Timeline */
+  #adam47-family-case .docket-timeline {
+    list-style: none;
+    margin: 0.75rem 0 1.25rem 0;
+    padding: 0 0 0 1rem;
+    border-left: 1px dashed #1b4332;
+    clear: both;
+  }
+
+  #adam47-family-case .docket-timeline li {
+    position: relative;
+    padding: 0 0 0.75rem 0.65rem;
+    font-size: 14px;
+  }
+
+  #adam47-family-case .docket-timeline li:last-child {
+    padding-bottom: 0;
+  }
+
+  #adam47-family-case .docket-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -1.28rem;
+    top: 0.48rem;
+    width: 7px;
+    height: 7px;
+    background-color: #1b4332;
+  }
+
+  #adam47-family-case .docket-date {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #1b4332;
+    text-transform: uppercase;
+    margin-right: 0.35rem;
+  }
+
+  /* Wikipedia Footnotes */
+  #adam47-family-case sup.fn-ref {
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: super;
+    margin-left: 1px;
+  }
+
+  #adam47-family-case sup.fn-ref a {
+    color: #1b4332;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0 1px;
+  }
+
+  #adam47-family-case sup.fn-ref a:hover {
+    text-decoration: underline;
+  }
+
+  #adam47-family-case .case-references {
+    margin-top: 1.85rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #2b2b2b;
+    font-size: 13px;
+    line-height: 1.55;
+    clear: both;
+  }
+
+  #adam47-family-case .case-references ol {
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.5rem;
+  }
+
+  #adam47-family-case .case-references li {
+    padding: 0.25rem 0.4rem;
+    margin-bottom: 0.35rem;
+    transition: background-color 0.2s ease;
+  }
+
+  #adam47-family-case .case-references li:target {
+    background-color: #efe7c8;
+    outline: 1px dotted #1b4332;
+  }
+
+  #adam47-family-case .case-references a {
+    color: #1b4332;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #adam47-family-case .fn-back {
+    font-size: 11.5px;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+
+  #adam47-family-case .fn-back a {
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  #adam47-family-case .archive-footer {
+    margin-top: 1.25rem;
+    padding-top: 0.85rem;
+    border-top: 1px dotted #999;
+    font-size: 12.5px;
+    color: #444;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #adam47-family-case .archive-footer a {
+    color: #1b4332;
+    font-weight: 700;
+  }
+
+  @media (max-width: 720px) {
+    #adam47-family-case {
+      padding: 1.35rem 1.15rem;
+      font-size: 14px;
+    }
+    #adam47-family-case h1 {
+      font-size: 1.55rem;
+    }
+    #adam47-family-case .case-infobox {
+      float: none;
+      width: 100%;
+      margin: 0 0 1.25rem 0;
+    }
+  }
+
+  @media print {
+    #adam47-family-case {
+      border: none;
+      background: #fff;
+      padding: 0;
+      margin: 0;
+      max-width: 100%;
+    }
+    #adam47-family-case .quick-summary {
+      background: #f3efe4;
+      color: #1a1a1a;
+      border: 1px solid #1b4332;
+    }
+    #adam47-family-case .quick-summary-label {
+      color: #1b4332;
+    }
+    #adam47-family-case .case-references a::after {
+      content: " (" attr(href) ")";
+      font-size: 10px;
+      word-break: break-all;
+    }
+    #adam47-family-case .fn-back a::after {
+      content: none;
+    }
+  }
+</style>
+
+<article id="adam47-family-case">
+  <header class="case-header">
+    <div>
+      <div class="case-kicker">Public Record &amp; Plain-English Case Guide</div>
+      <h1>Cornelius v. Cornelius</h1>
+    </div>
+    <div class="docket-stamp">San Mateo Superior Court</div>
+  </header>
+
+  <!-- 3-SECOND SUMMARY -->
+  <section class="quick-summary" aria-label="Quick Summary">
+    <div class="quick-summary-label">The 3-Second Summary</div>
+    <p>
+      <strong>A father was cut off from his three young daughters through an emergency restraining order—even though the court initially threw out the request for having zero evidence.</strong>
+    </p>
+    <ul>
+      <li><strong>How it started:</strong> Six months after having twins, the Petitioner experienced severe postpartum depression and feared losing her kids, leading her to hire a lawyer and file for separation and a restraining order.</li>
+      <li><strong>The "evidence":</strong> After a judge rejected the first request on Dec. 22, 2025 for "no substantiation," a second filing succeeded two days later using a Nest cam clip of Adam saying goodnight to his 3-year-old daughter while he still had full custody and no court order existed.</li>
+      <li><strong>Why it matters:</strong> Between low-bar emergency court rules and outside family meddling—including Adam's mother using ChatGPT to try to play lawyer—ordinary family stress was turned into a court-ordered separation from his children.</li>
+    </ul>
+  </section>
+
+  <aside class="case-infobox" aria-label="Case Summary">
+    <div class="infobox-title">Case Snapshot</div>
+    <table>
+      <tr>
+        <th>Court</th>
+        <td>San Mateo County Superior Court, CA</td>
+      </tr>
+      <tr>
+        <th>Case Nos.</th>
+        <td>25-FAM-02560 (Restraining Order)<br>25-FAM-02560-A (Separation)</td>
+      </tr>
+      <tr>
+        <th>Petitioner</th>
+        <td>The Petitioner (represented by counsel)</td>
+      </tr>
+      <tr>
+        <th>Respondent</th>
+        <td>Adam Edward Cornelius</td>
+      </tr>
+      <tr>
+        <th>Started</th>
+        <td>Dec. 22, 2025</td>
+      </tr>
+      <tr>
+        <th>Status</th>
+        <td>Ongoing (Status hearing set Jan. 2027)</td>
+      </tr>
+    </table>
+  </aside>
+
+  <h2>What Happened</h2>
+  <p>
+    This case began in December 2025, six months after the couple welcomed twin daughters in June 2025.<sup class="fn-ref"><a href="#fn1" id="ref1a">[1]</a></sup> While dealing with heavy postpartum depression and intense anxiety—including a fear that her husband would "take away" the kids—the Petitioner hired a family law attorney and filed for both a restraining order and legal separation in California.<sup class="fn-ref"><a href="#fn2" id="ref2a">[2]</a></sup>
+  </p>
+  <p>
+    On December 22, 2025, a judge denied the Petitioner's first emergency restraining order request completely, writing directly on the court order that there was no proof of abuse.<sup class="fn-ref"><a href="#fn3" id="ref3a">[3]</a></sup>
+  </p>
+
+  <blockquote class="record-quote">
+    "The facts given in the request (form DV-100) do not show reasonable proof of a past act or acts of abuse... No substantiation provided for any allegations."
+    <cite>— San Mateo County Superior Court, Dec. 22, 2025<sup class="fn-ref"><a href="#fn3" id="ref3b">[3]</a></sup></cite>
+  </blockquote>
+
+  <h2>The Nest Cam Video: Saying Goodnight Used as "Abuse"</h2>
+  <p>
+    Two days after that denial, the Petitioner submitted a revised emergency filing along with a USB drive containing a video file labeled <em>"Baby Monitor.MP4."</em><sup class="fn-ref"><a href="#fn4" id="ref4a">[4]</a></sup><sup class="fn-ref"><a href="#fn5" id="ref5a">[5]</a></sup> The clip shows Adam Edward Cornelius saying goodnight to his three-year-old daughter over the family's home Nest camera—at a time when he had <strong>full, equal custody rights</strong> as her father and <strong>before any restraining order had ever been filed</strong>.
+  </p>
+
+  <div class="video-box">
+    <div class="video-wrapper">
+      <!-- REPLACE "YOUR_YOUTUBE_VIDEO_ID" BELOW WITH THE ACTUAL YOUTUBE VIDEO ID -->
+      <iframe
+        src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID"
+        title="Adam Edward Cornelius saying goodnight to his three-year-old daughter over Nest Cam"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="video-caption">
+      <strong>Exhibit Video (Placeholder):</strong> Adam Edward Cornelius saying goodnight to his three-year-old daughter via the home Nest camera while holding full parental rights and prior to any protective order filings.<sup class="fn-ref"><a href="#fn4" id="ref4b">[4]</a></sup>
+    </p>
+  </div>
+
+  <p>
+    Issuing a domestic violence restraining order—and cutting a father off from his children—based on a parent saying goodnight to his toddler over a home camera is an unusually aggressive step for any court to take. Emergency restraining order rules are built to act fast and err on the side of caution, but when a court treats normal, peaceful parenting as a threat without hearing both sides, a temporary precaution quickly turns into a long-term custody wall.<sup class="fn-ref"><a href="#fn5" id="ref5b">[5]</a></sup><sup class="fn-ref"><a href="#fn7" id="ref7a">[7]</a></sup>
+  </p>
+
+  <h2>Outside Interference &amp; "ChatGPT" Legal Brokering</h2>
+  <p>
+    The court record was further tangled by outside interference from Adam's own mother, whose private messages and side-channel efforts were pulled directly into the legal dispute:
+  </p>
+  <ul class="plain-list">
+    <li>
+      <strong>Using ChatGPT to Play Lawyer:</strong> Correspondence from Adam's mother was presented to the court showing her attempt to use ChatGPT to act as an informal lawyer and broker a settlement agreement between Adam and the Petitioner—bypassing proper legal channels and muddying the record.<sup class="fn-ref"><a href="#fn10" id="ref10a">[10]</a></sup>
+    </li>
+    <li>
+      <strong>Conditioning Help on Institutionalization:</strong> As documented in Adam's sworn court response (Form MC-030, Exhibit 8), Adam's mother paid for only a single outpatient visit at Clarity Clinic and stated she would only fund further care if Adam were "admitted to a mental institution"—even after a behavioral health hospital evaluated him and declined to admit him on the merits.<sup class="fn-ref"><a href="#fn9" id="ref9a">[9]</a></sup>
+    </li>
+    <li>
+      <strong>Third-Party Pressure &amp; Unsworn Hearsay:</strong> Private family emails, outside pressure campaigns, and secondhand statements from relatives—never sworn under penalty of perjury—were introduced in the Petitioner's filings to shape the court's view of the case, prompting formal hearsay objections under California Evidence Code &sect; 1200.<sup class="fn-ref"><a href="#fn8" id="ref8a">[8]</a></sup><sup class="fn-ref"><a href="#fn9" id="ref9b">[9]</a></sup>
+    </li>
+  </ul>
+
+  <h2>Key Dates in the Case</h2>
+  <ul class="docket-timeline">
+    <li>
+      <span class="docket-date">Dec. 22, 2025</span>
+      Judge denies the Petitioner's first emergency restraining order request in full for lack of proof.<sup class="fn-ref"><a href="#fn3" id="ref3c">[3]</a></sup>
+    </li>
+    <li>
+      <span class="docket-date">Dec. 24–26, 2025</span>
+      The Petitioner submits a revised request with the USB Nest cam clip; a temporary restraining order is approved.<sup class="fn-ref"><a href="#fn4" id="ref4c">[4]</a></sup><sup class="fn-ref"><a href="#fn5" id="ref5c">[5]</a></sup>
+    </li>
+    <li>
+      <span class="docket-date">Jan. 13–30, 2026</span>
+      The Petitioner files for legal separation (25-FAM-02560-A) and uses a procedural challenge to move both cases to a new judge.<sup class="fn-ref"><a href="#fn2" id="ref2b">[2]</a></sup><sup class="fn-ref"><a href="#fn6" id="ref6a">[6]</a></sup>
+    </li>
+    <li>
+      <span class="docket-date">Feb. 19–23, 2026</span>
+      At a one-sided hearing without Adam present, the court issues a six-month restraining order giving the Petitioner temporary sole custody.<sup class="fn-ref"><a href="#fn7" id="ref7b">[7]</a></sup>
+    </li>
+    <li>
+      <span class="docket-date">Aug.–Dec. 2026</span>
+      The Petitioner seeks to renew the order and enters a clerk's default; Adam files a sworn response with exhibits challenging the claims and hearsay.<sup class="fn-ref"><a href="#fn8" id="ref8b">[8]</a></sup><sup class="fn-ref"><a href="#fn9" id="ref9c">[9]</a></sup>
+    </li>
+  </ul>
+
+  <section class="case-references" aria-label="References">
+    <h2>Sources &amp; Court Records</h2>
+    <ol>
+      <li id="fn1">
+        <span class="fn-back">^ <a href="#ref1a">a</a></span>
+        <a href="https://drive.google.com/file/d/1xb9cZj8b08n_l4OzbX7qWrpQHEpzz_5M/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Declaration Under UCCJEA (Form FL-105)</a>, filed Jan. 13, 2026, Case No. 25-FAM-02560-A.
+      </li>
+      <li id="fn2">
+        <span class="fn-back">^ <a href="#ref2a">a</a> <a href="#ref2b">b</a></span>
+        <a href="https://drive.google.com/file/d/1LApu_juEOCh64lxPgQQEdSFHikRNCzOb/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Family Case Summary / Register of Actions (Case No. 25-FAM-02560-A)</a>, San Mateo County Superior Court, printed Nov. 30, 2026.
+      </li>
+      <li id="fn3">
+        <span class="fn-back">^ <a href="#ref3a">a</a> <a href="#ref3b">b</a> <a href="#ref3c">c</a></span>
+        <a href="https://drive.google.com/file/d/1mKJzcmF93yIW8mhL4CHGN_aASmjk_U6u/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Notice of Court Hearing (Form DV-109) — Initial Temporary Restraining Order Denied</a>, signed Dec. 22, 2025, Case No. 25-FAM-02560.
+      </li>
+      <li id="fn4">
+        <span class="fn-back">^ <a href="#ref4a">a</a> <a href="#ref4b">b</a> <a href="#ref4c">c</a></span>
+        <a href="https://drive.google.com/file/d/195N8ujLVpldQqMPanV0I5919xGpN1WFf/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Petitioner's Declaration re: Physical Media / USB ("Baby Monitor.MP4") (Form MC-030)</a>, filed Dec. 24, 2025, Case No. 25-FAM-02560.
+      </li>
+      <li id="fn5">
+        <span class="fn-back">^ <a href="#ref5a">a</a> <a href="#ref5b">b</a> <a href="#ref5c">c</a></span>
+        <a href="https://drive.google.com/file/d/1FPfeNMm5AQOxRcR4RqVS-d8NIK7BLORj/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Ex Parte Cover Sheet — First Amended DV-TRO Granted</a>, Dec. 24–26, 2025, Case No. 25-FAM-02560.
+      </li>
+      <li id="fn6">
+        <span class="fn-back">^ <a href="#ref6a">a</a></span>
+        <a href="https://drive.google.com/file/d/1ZwGEveQ9f6zezOzHbPYtBnb1gskAM1m9/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Petitioner's Peremptory Challenge (CCP &sect; 170.6)</a>, filed Jan. 30, 2026 / Feb. 3, 2026, Case No. 25-FAM-02560.
+      </li>
+      <li id="fn7">
+        <span class="fn-back">^ <a href="#ref7a">a</a> <a href="#ref7b">b</a></span>
+        <a href="https://drive.google.com/file/d/1OVuuTRtRUrp7APfeuKkUFJmdd7g61cY-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Minute Order (Feb. 19, 2026)</a> &amp; <a href="https://drive.google.com/file/d/1Zy5BO5On8jIp4yzOI5589MdzyJ2Mtu0T/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Restraining Order After Hearing (Form DV-130)</a>, filed Feb. 23, 2026, Case No. 25-FAM-02560.
+      </li>
+      <li id="fn8">
+        <span class="fn-back">^ <a href="#ref8a">a</a> <a href="#ref8b">b</a></span>
+        <a href="https://drive.google.com/file/d/18vAjVQRXvVAwgIsg6eSZhkA_xTNBC2Uc/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Family Case Summary (Case No. 25-FAM-02560)</a> &amp; <a href="https://drive.google.com/file/d/1t19rhjQaT-RkgiTgR0LjRhnQ-QgBbgkh/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Petitioner's Supplemental Declaration &amp; Exhibits</a>, Nov. 25, 2026.
+      </li>
+      <li id="fn9">
+        <span class="fn-back">^ <a href="#ref9a">a</a> <a href="#ref9b">b</a> <a href="#ref9c">c</a></span>
+        <a href="https://drive.google.com/file/d/1_B0i6x-gIWzcpMrNm0pgzVm60O1ybVJv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Respondent's Responsive Declaration &amp; Exhibits (Form MC-030)</a>, Dec. 2026, Case No. 25-FAM-02560.
+      </li>
+      <li id="fn10">
+        <span class="fn-back">^ <a href="#ref10a">a</a></span>
+        <!-- Swap href below with the direct Drive file link for the specific ChatGPT settlement correspondence exhibit -->
+        <a href="https://drive.google.com/drive/folders/1ZOjrUNz8fFVpxGErAFvRwpC_d02ez1s-?usp=drive_link" target="_blank" rel="noopener noreferrer">Third-Party Settlement Correspondence Exhibit (Case Archive)</a>, Case No. 25-FAM-02560.
+      </li>
+    </ol>
+    <div class="archive-footer">
+      <span>Full document folder: <a href="https://drive.google.com/drive/folders/1ZOjrUNz8fFVpxGErAFvRwpC_d02ez1s-?usp=drive_link" target="_blank" rel="noopener noreferrer">Cornelius v. Cornelius Archive (Google Drive)</a></span>
+      <span>Last updated: Dec. 2026</span>
+    </div>
+  </section>
+</article>
