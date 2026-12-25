@@ -1,0 +1,252 @@
+<!-- First Man Campaign - Squarespace Code Block for adam47.com/seedthevote -->
+<!-- Adam Cornelius for 47th Ward Alderman campaign has been suspended due to Adam's interest to focus on his family first during a difficult time -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+  .typewriter-press-release {
+    background-color: #fceea7;
+    background-image: radial-gradient(rgba(34, 34, 34, 0.03) 1px, transparent 0);
+    background-size: 16px 16px;
+    color: #222222;
+    font-family: 'Special Elite', "Courier Prime", "Courier New", Courier, monospace;
+    line-height: 1.65;
+    max-width: 820px;
+    margin: 24px auto;
+    padding: 40px 42px;
+    border: 2px solid #222222;
+    box-shadow: 6px 6px 0px #222222;
+    box-sizing: border-box;
+    text-align: left;
+  }
+
+  .typewriter-press-release * {
+    box-sizing: border-box;
+  }
+
+  .typewriter-press-release .pr-header {
+    border-bottom: 2px dashed #222222;
+    padding-bottom: 22px;
+    margin-bottom: 30px;
+  }
+
+  .typewriter-press-release .pr-dateline {
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-size: 0.92em;
+    margin-bottom: 12px;
+    color: #8b0000;
+  }
+
+  .typewriter-press-release .pr-title {
+    font-family: 'Special Elite', "Courier Prime", "Courier New", Courier, monospace;
+    font-size: clamp(1.5em, 3.2vw, 2.05em);
+    font-weight: normal;
+    text-transform: uppercase;
+    line-height: 1.25;
+    margin: 12px 0 16px 0;
+    letter-spacing: -0.3px;
+    color: #222222;
+  }
+
+  .typewriter-press-release .pr-subtitle {
+    font-size: 1.12em;
+    font-style: italic;
+    margin: 0 0 22px 0;
+    border-left: 3px solid #222222;
+    padding-left: 14px;
+    line-height: 1.5;
+  }
+
+  .typewriter-press-release .pr-contact-box {
+    border: 1px solid #222222;
+    padding: 14px 18px;
+    background-color: rgba(255, 255, 255, 0.45);
+    font-size: 0.93em;
+    line-height: 1.6;
+  }
+
+  .typewriter-press-release .pr-contact-box a,
+  .typewriter-press-release .pr-body a {
+    color: #222222;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .typewriter-press-release .pr-contact-box a:hover,
+  .typewriter-press-release .pr-body a:hover {
+    background-color: #222222;
+    color: #fceea7;
+    text-decoration: none;
+  }
+
+  .typewriter-press-release .pr-body p {
+    font-family: 'Special Elite', "Courier Prime", "Courier New", Courier, monospace;
+    font-size: 1.03em;
+    margin: 0 0 18px 0;
+    text-align: justify;
+    hyphens: auto;
+    color: #222222;
+  }
+
+  .typewriter-press-release blockquote.pr-quote {
+    margin: 28px 0;
+    padding: 18px 22px;
+    border-left: 4px solid #8b0000;
+    background-color: rgba(0, 0, 0, 0.04);
+    font-size: 1.08em;
+    line-height: 1.55;
+    color: #222222;
+  }
+
+  .typewriter-press-release .pr-end-mark {
+    text-align: center;
+    margin: 30px 0 6px 0;
+    font-size: 1.3em;
+    letter-spacing: 6px;
+  }
+
+  .typewriter-press-release .pr-footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid #222222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.98em;
+    font-weight: bold;
+  }
+
+  .typewriter-press-release .pr-print-hint {
+    font-size: 0.85em;
+    font-weight: normal;
+    opacity: 0.8;
+  }
+
+  .typewriter-press-release .pr-print-hint button {
+    font-family: inherit;
+    font-size: inherit;
+    background: transparent;
+    border: 1px solid #222222;
+    color: #222222;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+
+  .typewriter-press-release .pr-print-hint button:hover {
+    background-color: #222222;
+    color: #fceea7;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 640px) {
+    .typewriter-press-release {
+      margin: 12px auto;
+      padding: 22px 18px;
+      box-shadow: 4px 4px 0px #222222;
+    }
+
+    .typewriter-press-release .pr-body p {
+      text-align: left;
+      font-size: 0.98em;
+    }
+
+    .typewriter-press-release blockquote.pr-quote {
+      padding: 14px 16px;
+      font-size: 1em;
+    }
+
+    .typewriter-press-release .pr-footer {
+      flex-direction: column-reverse;
+      align-items: flex-end;
+    }
+  }
+
+  /* Clean Print Stylesheet */
+  @media print {
+    .typewriter-press-release {
+      background: #ffffff !important;
+      border: none !important;
+      box-shadow: none !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      color: #000000 !important;
+    }
+
+    .typewriter-press-release .pr-print-hint {
+      display: none !important;
+    }
+
+    .typewriter-press-release .pr-contact-box,
+    .typewriter-press-release blockquote.pr-quote {
+      background: transparent !important;
+    }
+
+    .typewriter-press-release a {
+      text-decoration: none !important;
+      color: #000000 !important;
+    }
+  }
+</style>
+
+<article class="typewriter-press-release">
+
+  <header class="pr-header">
+    <div class="pr-dateline">★ FOR IMMEDIATE RELEASE — JULY 30, 2026 ★</div>
+    <h1 class="pr-title">On the Ground in Detroit: A Firsthand Account of Volunteer Safety, Leadership Failures, and Dark Money in Voter Outreach</h1>
+    <div class="pr-subtitle">A narrative memo on door-knocking in Michigan, organizational disarray, and why representative democracy requires candidate accountability and dark-money-free elections.</div>
+
+    <div class="pr-contact-box">
+      <strong>FOR MEDIA INQUIRIES:</strong><br>
+      Friends of Adam Cornelius | 47th Ward Alderman Campaign<br>
+      <strong>Email:</strong> <a href="mailto:intern@pocz.cc">intern@pocz.cc</a> or <a href="mailto:adamecornelius@gmail.com">adamecornelius@gmail.com</a><br>
+      <strong>Website:</strong> <a href="https://adam47.com" target="_blank" rel="noopener noreferrer">adam47.com</a>
+    </div>
+  </header>
+
+  <div class="pr-body">
+    <p><strong>DETROIT, MI</strong> — As a candidate for public office running on an anti-money-in-politics platform, I believe that true democracy requires authentic community representation and grounded, face-to-face voter engagement. To gain more door-knocking experience and support voter outreach in a city with deep personal roots—where my father and grandfather were born and where members of my family still reside—I recently volunteered for a get-out-the-vote effort in Detroit with <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a>, an organization partnered with Michigan United, a 501(c)(4) super PAC. What I experienced on the ground was a stressful, disorganized campaign marked by serious leadership failures, compromised volunteer safety, and fundamental campaign finance contradictions.</p>
+
+    <p>The travel coordination was poorly managed from the start. I booked a room at the Holiday Inn where the volunteer cohort was staying, but did not receive final confirmation from the <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> support team until the literal day I was supposed to leave. That delay forced me to miss my direct train to Detroit, rerouting me through Toledo with a 3:00 AM, four-hour layover before I finally reached Detroit on Thursday morning.</p>
+
+    <p>Upon arriving at the hotel Thursday morning, I sat at breakfast next to members of <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> leadership who were speaking with a newly arrived volunteer—a Black social justice advocate from New York. During breakfast, a member of <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> leadership repeatedly used the N-word during conversation with him, even after the advocate explicitly requested that he not use that word.</p>
+
+    <p>When I arrived at the <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> office, the disarray was overwhelming. During canvassing in a majority-Black Detroit neighborhood, that same leadership member walked uninvited into a resident’s home. The household confronted the team, flashing firearms and demanding that volunteers stay out of the neighborhood, threatening violence if they returned. Rather than addressing this severe safety breakdown openly, <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> leadership attempted to hide and table volunteer concerns. Later that day, leadership redirected volunteers to Boston-Edison—a predominantly white neighborhood—framing it as "safer." Many Black volunteers expressed strong discomfort with this decision, pointing out that a majority-white neighborhood is not inherently safer for Black volunteers.</p>
+
+    <blockquote class="pr-quote">
+      "Democratic participation requires more than good intentions; it demands competence, accountability, and respect for the communities whose doors we knock. When national groups deploy out-of-town volunteers without adequate local knowledge, misuse basic field technology, or dismiss serious safety concerns, they treat neighborhood organizing like an abstract exercise rather than a human responsibility."
+    </blockquote>
+
+    <p>The field operations were equally chaotic. Standard campaign field strategy uses the MiniVAN application to assign "turf" packets to pairs of 1–2 volunteers. Instead, <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> routinely assigned 4–6 volunteers to the exact same turf. MiniVAN was created to replace printed paper lists, not as a live, multi-user real-time coordination tool. This created app syncing glitches, duplicate door-knocks, confusion, and friction among volunteers.</p>
+
+    <p>There was also a glaring lack of neighborhood instruction. Most volunteers had been brought in from out of state—specifically Northern California and the West Coast—and knew almost nothing about Detroit’s geography or communities. While I do not claim exhaustive expertise on Detroit, I grew up visiting family here often with my Detroit-born father, giving me basic neighborhood familiarity. Many older white volunteers were sent into majority-Black neighborhoods completely unprepared for the community dynamics.</p>
+
+    <p>During one canvassing shift, after being dropped off with my partner, I paused to orient myself and update turf data on my phone. A resident began yelling at me through her Ring camera. As we walked down the block, a man came outside, pursued us on foot, and then got into a white minivan, following us slowly down the street. We called our team for pickup, and the white minivan tailed us until we reached the expressway back to the office.</p>
+
+    <p>When I brought these operational, safety, and cultural concerns directly to the <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> team, leadership responded aggressively and asked me not to volunteer with their organization again. It is deeply disappointing that an organization claiming to empower voters would treat volunteer safety with such neglect, and even more disappointing that they partner with a 501(c)(4) super PAC—the exact dark-money entity my campaign works to limit.</p>
+
+    <p>As a retired CPA with years of political reporting and compliance experience, I know there are ways to organize that strictly align with money-out-of-politics values. Furthermore, <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> volunteer materials contained a glaring error, claiming a mission to "get 527s out of politics." In reality, Section 527 organizations pre-date <em>Citizens United</em> and mandate full public disclosure of donors and expenditures. By attacking transparent 527s while operating alongside undisclosed 501(c)(4) super PACs, <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> misinforms volunteers and protects dark money interests.</p>
+
+    <blockquote class="pr-quote">
+      "In Washington and across national political operations, money has become the primary language of politics. It distorts representation and creates a distance between the governor and the governed. If we want a representative democracy that functions for working people, we have to model those principles in how we campaign. That means centering local voices, protecting the people who give their time to the work, and rejecting dark money structures."
+    </blockquote>
+
+    <p>I met so many wonderful people while volunteering in Detroit. The grassroots volunteers’ hearts and minds are in the right place, but unfortunately, the leadership of <a href="https://www.seedthevote.org/" target="_blank" rel="noopener noreferrer">Seed the Vote</a> is not. We must cut through big-money advertising and get back to a fact-based representative democracy where decisions are made for the good of the community, not with money in mind.</p>
+
+    <p class="pr-end-mark" aria-hidden="true">🌹 🌹 🌹 🌹</p>
+  </div>
+
+  <footer class="pr-footer">
+    <span class="pr-print-hint">
+      <button type="button" onclick="window.print()">Print / Save PDF</button>
+    </span>
+    <span>Adam Edward Cornelius, [retired] CPA</span>
+  </footer>
+
+</article>
