@@ -18,6 +18,7 @@
     line-height: 1.68;
     box-sizing: border-box;
     scroll-behavior: smooth;
+    position: relative;
   }
 
   #adam47-family-case * {
@@ -70,8 +71,8 @@
   #adam47-family-case .quick-summary {
     background-color: #1b4332;
     color: #f9f7f1;
-    padding: 1.15rem 1.35rem;
-    margin: 0 0 1.6rem 0;
+    padding: 1.2rem 1.4rem;
+    margin: 0 0 1.1rem 0;
     border: 1px solid #1b4332;
   }
 
@@ -104,6 +105,52 @@
 
   #adam47-family-case .quick-summary li:last-child {
     margin-bottom: 0;
+  }
+
+  #adam47-family-case .quick-summary a {
+    color: #d8f3dc;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Quick-Jump Section Nav */
+  #adam47-family-case .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 1.5rem 0;
+    padding: 0.6rem 0.75rem;
+    background-color: #f3efe4;
+    border: 1px dotted #1b4332;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11.5px;
+  }
+
+  #adam47-family-case .section-nav span {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555;
+    margin-right: 0.25rem;
+    align-self: center;
+  }
+
+  #adam47-family-case .section-nav a {
+    color: #1b4332;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #1b4332;
+    background-color: #f9f7f1;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  #adam47-family-case .section-nav a:hover,
+  #adam47-family-case .section-nav a:focus {
+    background-color: #1b4332;
+    color: #f9f7f1;
+    outline: none;
   }
 
   /* Wikipedia-style Infobox */
@@ -175,13 +222,13 @@
   }
 
   #adam47-family-case ul.plain-list li {
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.6rem;
   }
 
   /* Archival Pull-Quote */
   #adam47-family-case blockquote.record-quote {
     margin: 1rem 0 1.25rem 0;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1.05rem;
     background-color: #f3efe4;
     border-left: 3px solid #1b4332;
     font-style: italic;
@@ -197,7 +244,7 @@
     color: #555;
   }
 
-  /* Responsive YouTube Video Embed */
+  /* Click-to-Play YouTube Exhibit Card */
   #adam47-family-case .video-box {
     margin: 1.25rem 0 1.4rem 0;
     padding: 0.9rem;
@@ -206,13 +253,36 @@
     clear: both;
   }
 
+  #adam47-family-case .video-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1b4332;
+  }
+
+  #adam47-family-case .video-badge {
+    background-color: #1b4332;
+    color: #f9f7f1;
+    padding: 0.15rem 0.45rem;
+    font-size: 10px;
+  }
+
   #adam47-family-case .video-wrapper {
     position: relative;
     width: 100%;
     padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
-    background-color: #1a1a1a;
+    background-color: #111;
+    border: 1px solid #2b2b2b;
   }
 
   #adam47-family-case .video-wrapper iframe {
@@ -224,11 +294,87 @@
     border: 0;
   }
 
+  #adam47-family-case .yt-facade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #111;
+    cursor: pointer;
+    display: block;
+    overflow: hidden;
+  }
+
+  #adam47-family-case .yt-facade img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.03);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    opacity: 0.9;
+  }
+
+  #adam47-family-case .yt-facade:hover img,
+  #adam47-family-case .yt-facade:focus img {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+
+  #adam47-family-case .yt-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background-color: rgba(27, 67, 50, 0.94);
+    color: #f9f7f1;
+    border: 2px solid #f9f7f1;
+    padding: 0.65rem 1.15rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  #adam47-family-case .yt-facade:hover .yt-play-btn,
+  #adam47-family-case .yt-facade:focus .yt-play-btn {
+    background-color: #143326;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  #adam47-family-case .yt-play-triangle {
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 12px solid #f9f7f1;
+    display: inline-block;
+  }
+
   #adam47-family-case .video-caption {
     margin: 0.65rem 0 0 0;
     font-size: 12.5px;
     line-height: 1.5;
     color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #adam47-family-case .video-caption a {
+    color: #1b4332;
+    font-weight: 700;
+    white-space: nowrap;
   }
 
   /* Compact Timeline */
@@ -270,7 +416,7 @@
     margin-right: 0.35rem;
   }
 
-  /* Wikipedia Footnotes */
+  /* Wikipedia Footnotes & Hover Preview */
   #adam47-family-case sup.fn-ref {
     font-size: 0.72em;
     line-height: 0;
@@ -286,6 +432,37 @@
   }
 
   #adam47-family-case sup.fn-ref a:hover {
+    text-decoration: underline;
+  }
+
+  #adam47-fn-popover {
+    position: absolute;
+    z-index: 9999;
+    max-width: 340px;
+    padding: 0.65rem 0.8rem;
+    background-color: #f9f7f1;
+    color: #1a1a1a;
+    border: 1.5px solid #1b4332;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    display: none;
+  }
+
+  #adam47-fn-popover .fn-pop-label {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1b4332;
+    margin-bottom: 0.25rem;
+  }
+
+  #adam47-fn-popover a {
+    color: #1b4332;
+    font-weight: 700;
     text-decoration: underline;
   }
 
@@ -371,12 +548,17 @@
       margin: 0;
       max-width: 100%;
     }
+    #adam47-family-case .section-nav,
+    #adam47-fn-popover {
+      display: none !important;
+    }
     #adam47-family-case .quick-summary {
       background: #f3efe4;
       color: #1a1a1a;
       border: 1px solid #1b4332;
     }
-    #adam47-family-case .quick-summary-label {
+    #adam47-family-case .quick-summary-label,
+    #adam47-family-case .quick-summary a {
       color: #1b4332;
     }
     #adam47-family-case .case-references a::after {
@@ -407,10 +589,20 @@
     </p>
     <ul>
       <li><strong>How it started:</strong> Six months after having twins, the Petitioner experienced severe postpartum depression and feared losing her kids, leading her to hire a lawyer and file for separation and a restraining order.</li>
-      <li><strong>The "evidence":</strong> After a judge rejected the first request on Dec. 22, 2025 for "no substantiation," a second filing succeeded two days later using a Nest cam clip of Adam saying goodnight to his 3-year-old daughter while he still had full custody and no court order existed.</li>
+      <li><strong>The "evidence":</strong> After a judge rejected the first request on Dec. 22, 2025 for "no substantiation," a second filing succeeded two days later using a <a href="#nest-cam-exhibit">37-second Nest cam clip</a> of Adam saying goodnight to his 3-year-old daughter while he still had full custody and no court order existed.</li>
       <li><strong>Why it matters:</strong> Between low-bar emergency court rules and outside family meddling—including Adam's mother using ChatGPT to try to play lawyer—ordinary family stress was turned into a court-ordered separation from his children.</li>
     </ul>
   </section>
+
+  <!-- QUICK-JUMP NAV -->
+  <nav class="section-nav" aria-label="Jump to section">
+    <span>Jump to:</span>
+    <a href="#what-happened">What Happened</a>
+    <a href="#nest-cam-exhibit">37-Sec Video Exhibit</a>
+    <a href="#outside-interference">Outside Interference</a>
+    <a href="#key-dates">Timeline</a>
+    <a href="#court-records">Court Records</a>
+  </nav>
 
   <aside class="case-infobox" aria-label="Case Summary">
     <div class="infobox-title">Case Snapshot</div>
@@ -442,7 +634,7 @@
     </table>
   </aside>
 
-  <h2>What Happened</h2>
+  <h2 id="what-happened">What Happened</h2>
   <p>
     This case began in December 2025, six months after the couple welcomed twin daughters in June 2025.<sup class="fn-ref"><a href="#fn1" id="ref1a">[1]</a></sup> While dealing with heavy postpartum depression and intense anxiety—including a fear that her husband would "take away" the kids—the Petitioner hired a family law attorney and filed for both a restraining order and legal separation in California.<sup class="fn-ref"><a href="#fn2" id="ref2a">[2]</a></sup>
   </p>
@@ -455,31 +647,43 @@
     <cite>— San Mateo County Superior Court, Dec. 22, 2025<sup class="fn-ref"><a href="#fn3" id="ref3b">[3]</a></sup></cite>
   </blockquote>
 
-  <h2>The Nest Cam Video: Saying Goodnight Used as "Abuse"</h2>
+  <h2 id="nest-cam-exhibit">The Nest Cam Video: Saying Goodnight Used as "Abuse"</h2>
   <p>
-    Two days after that denial, the Petitioner submitted a revised emergency filing along with a USB drive containing a video file labeled <em>"Baby Monitor.MP4."</em><sup class="fn-ref"><a href="#fn4" id="ref4a">[4]</a></sup><sup class="fn-ref"><a href="#fn5" id="ref5a">[5]</a></sup> The clip shows Adam Edward Cornelius saying goodnight to his three-year-old daughter over the family's home Nest camera—at a time when he had <strong>full, equal custody rights</strong> as her father and <strong>before any restraining order had ever been filed</strong>.
+    Two days after that denial, the Petitioner submitted a revised emergency filing along with a USB drive containing a video file labeled <em>"Baby Monitor.MP4."</em><sup class="fn-ref"><a href="#fn4" id="ref4a">[4]</a></sup><sup class="fn-ref"><a href="#fn5" id="ref5a">[5]</a></sup> The 37-second clip shows Adam Edward Cornelius telling his three-year-old daughter he loves her, wishing her sweet dreams, and blowing her a goodnight kiss over the family's home Nest camera—at a time when he had <strong>full, equal custody rights</strong> as her father and <strong>before any restraining order had ever been filed</strong>.
   </p>
 
   <div class="video-box">
-    <div class="video-wrapper">
-      <!-- REPLACE "YOUR_YOUTUBE_VIDEO_ID" BELOW WITH THE ACTUAL YOUTUBE VIDEO ID -->
-      <iframe
-        src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID"
-        title="Adam Edward Cornelius saying goodnight to his three-year-old daughter over Nest Cam"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+    <div class="video-header">
+      <span>Exhibit: "Baby Monitor.MP4" (Nest Cam Recording)</span>
+      <span class="video-badge">0:37 · Click to Play</span>
+    </div>
+    <div class="video-wrapper" id="adam47-yt-container">
+      <button
+        type="button"
+        class="yt-facade"
+        id="adam47-yt-trigger"
+        aria-label="Play YouTube video: Adam Edward Cornelius saying goodnight to his three-year-old daughter over Nest Cam">
+        <img
+          src="https://i.ytimg.com/vi/D2QPlH9ssn4/hqdefault.jpg"
+          alt="Nest camera view of bedroom from the 37-second bedtime video exhibit"
+          loading="lazy">
+        <span class="yt-play-btn">
+          <span class="yt-play-triangle" aria-hidden="true"></span>
+          Play Video (0:37)
+        </span>
+      </button>
     </div>
     <p class="video-caption">
-      <strong>Exhibit Video (Placeholder):</strong> Adam Edward Cornelius saying goodnight to his three-year-old daughter via the home Nest camera while holding full parental rights and prior to any protective order filings.<sup class="fn-ref"><a href="#fn4" id="ref4b">[4]</a></sup>
+      <span>Recorded while Adam held full parental rights and prior to any protective order filings.<sup class="fn-ref"><a href="#fn4" id="ref4b">[4]</a></sup></span>
+      <a href="https://www.youtube.com/watch?v=D2QPlH9ssn4" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a>
     </p>
   </div>
 
   <p>
-    Issuing a domestic violence restraining order—and cutting a father off from his children—based on a parent saying goodnight to his toddler over a home camera is an unusually aggressive step for any court to take. Emergency restraining order rules are built to act fast and err on the side of caution, but when a court treats normal, peaceful parenting as a threat without hearing both sides, a temporary precaution quickly turns into a long-term custody wall.<sup class="fn-ref"><a href="#fn5" id="ref5b">[5]</a></sup><sup class="fn-ref"><a href="#fn7" id="ref7a">[7]</a></sup>
+    Issuing a domestic violence restraining order—and cutting a father off from his children—based on a 37-second clip of a parent saying goodnight to his toddler over a home camera is an unusually aggressive step for any court to take. Emergency restraining order rules are built to act fast and err on the side of caution, but when a court treats normal, peaceful parenting as a threat without hearing both sides, a temporary precaution quickly turns into a long-term custody wall.<sup class="fn-ref"><a href="#fn5" id="ref5b">[5]</a></sup><sup class="fn-ref"><a href="#fn7" id="ref7a">[7]</a></sup>
   </p>
 
-  <h2>Outside Interference &amp; "ChatGPT" Legal Brokering</h2>
+  <h2 id="outside-interference">Outside Interference &amp; "ChatGPT" Legal Brokering</h2>
   <p>
     The court record was further tangled by outside interference from Adam's own mother, whose private messages and side-channel efforts were pulled directly into the legal dispute:
   </p>
@@ -495,7 +699,7 @@
     </li>
   </ul>
 
-  <h2>Key Dates in the Case</h2>
+  <h2 id="key-dates">Key Dates in the Case</h2>
   <ul class="docket-timeline">
     <li>
       <span class="docket-date">Dec. 22, 2025</span>
@@ -519,7 +723,7 @@
     </li>
   </ul>
 
-  <section class="case-references" aria-label="References">
+  <section class="case-references" id="court-records" aria-label="References">
     <h2>Sources &amp; Court Records</h2>
     <ol>
       <li id="fn1">
@@ -569,4 +773,77 @@
       <span>Last updated: Dec. 2026</span>
     </div>
   </section>
+
+  <div id="adam47-fn-popover" role="tooltip" aria-hidden="true"></div>
 </article>
+
+<script>
+  (function () {
+    // 1. Click-to-play YouTube facade (loads & autoplays immediately on click)
+    var trigger = document.getElementById('adam47-yt-trigger');
+    var container = document.getElementById('adam47-yt-container');
+    if (trigger && container) {
+      trigger.addEventListener('click', function () {
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/D2QPlH9ssn4?autoplay=1&rel=0';
+        iframe.title = 'Adam Edward Cornelius saying goodnight to his three-year-old daughter over Nest Cam';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        container.innerHTML = '';
+        container.appendChild(iframe);
+      });
+    }
+
+    // 2. Wikipedia-style hover/focus footnote preview popover
+    var root = document.getElementById('adam47-family-case');
+    var popover = document.getElementById('adam47-fn-popover');
+    if (!root || !popover) return;
+
+    var hideTimer = null;
+    var refs = root.querySelectorAll('sup.fn-ref a');
+
+    function showPopover(link) {
+      clearTimeout(hideTimer);
+      var targetId = link.getAttribute('href').replace('#', '');
+      var fnItem = document.getElementById(targetId);
+      if (!fnItem) return;
+
+      var clone = fnItem.cloneNode(true);
+      var back = clone.querySelector('.fn-back');
+      if (back) back.remove();
+
+      popover.innerHTML =
+        '<div class="fn-pop-label">Source ' + link.textContent + '</div>' +
+        '<div>' + clone.innerHTML.trim() + '</div>';
+      popover.style.display = 'block';
+      popover.setAttribute('aria-hidden', 'false');
+
+      var rootRect = root.getBoundingClientRect();
+      var linkRect = link.getBoundingClientRect();
+      var top = linkRect.bottom - rootRect.top + 8;
+      var left = linkRect.left - rootRect.left;
+      var maxLeft = root.clientWidth - popover.offsetWidth - 16;
+      if (left > maxLeft) left = Math.max(12, maxLeft);
+
+      popover.style.top = top + 'px';
+      popover.style.left = left + 'px';
+    }
+
+    function scheduleHide() {
+      hideTimer = setTimeout(function () {
+        popover.style.display = 'none';
+        popover.setAttribute('aria-hidden', 'true');
+      }, 200);
+    }
+
+    refs.forEach(function (link) {
+      link.addEventListener('mouseenter', function () { showPopover(link); });
+      link.addEventListener('focus', function () { showPopover(link); });
+      link.addEventListener('mouseleave', scheduleHide);
+      link.addEventListener('blur', scheduleHide);
+    });
+
+    popover.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+    popover.addEventListener('mouseleave', scheduleHide);
+  })();
+</script>
